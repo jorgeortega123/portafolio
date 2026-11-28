@@ -2,9 +2,17 @@ import type { GetServerSideProps } from "next";
 import { slugify } from "@/hooks/slugify";
 import { dataPage } from "@/context/dataPage";
 import en from "@/messages/en-US.json";
+import es from "@/messages/es-ES.json";
+import zh from "@/messages/zh-CN.json";
 
-const LOCALES = ["en-US", "es-ES", "zh-CN"];
-const DEFAULT_LOCALE = "en-US";
+const MESSAGES = { "en-US": en, "es-ES": es, "zh-CN": zh };
+type Locale = keyof typeof MESSAGES;
+const LOCALES = Object.keys(MESSAGES) as Locale[];
+const DEFAULT_LOCALE: Locale = "en-US";
+
+type Item = { title: string; img?: string };
+/** Rutas de una misma página en cada idioma: { "es-ES": "/trabajo/jandrea", ... } */
+type Paths = Partial<Record<Locale, string>>;
 
 /** URL absoluta de una ruta en un idioma (el idioma por defecto no lleva prefijo). */
 const urlFor = (path: string, locale: string) => {
@@ -13,23 +21,47 @@ const urlFor = (path: string, locale: string) => {
   return `${dataPage.siteUrl}${prefix + suffix || "/"}`;
 };
 
+/**
+ * Los títulos (y por tanto los slugs) pueden cambiar según el idioma
+ * ("Licoreria Spondylus" vs "Spondylus酒类专卖店"), así que cada elemento se
+ * empareja entre idiomas por su imagen, o por el slug si no tiene imagen.
+ */
+function pathsBySection(section: "proyects" | "trabajos", base: string): Paths[] {
+  const groups = new Map<string, Paths>();
+  for (const locale of LOCALES) {
+    for (const item of MESSAGES[locale][section] as Item[]) {
+      const key = item.img || slugify(item.title);
+      groups.set(key, { ...groups.get(key), [locale]: `${base}/${slugify(item.title)}` });
+    }
+  }
+  return Array.from(groups.values());
+}
+
 function buildSitemap(): string {
-  // Los títulos (y por tanto los slugs) son iguales en los tres idiomas.
-  const paths = [
-    "/",
-    ...en.proyects.map((p) => `/proyecto/${slugify(p.title)}`),
-    ...en.trabajos.map((t) => `/trabajo/${slugify(t.title)}`),
+  const pages: Paths[] = [
+    Object.fromEntries(LOCALES.map((locale) => [locale, "/"])),
+    ...pathsBySection("proyects", "/proyecto"),
+    ...pathsBySection("trabajos", "/trabajo"),
   ];
 
-  const entries = paths.map((path) => {
-    const alternates = LOCALES.map(
+  const entries = pages.map((paths) => {
+    const available = LOCALES.filter((locale) => paths[locale]);
+    const links = available.map(
       (locale) =>
-        `    <xhtml:link rel="alternate" hreflang="${locale}" href="${urlFor(path, locale)}"/>`,
-    ).join("\n");
-    return LOCALES.map(
-      (locale) =>
-        `  <url>\n    <loc>${urlFor(path, locale)}</loc>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(path, DEFAULT_LOCALE)}"/>\n  </url>`,
-    ).join("\n");
+        `    <xhtml:link rel="alternate" hreflang="${locale}" href="${urlFor(paths[locale]!, locale)}"/>`,
+    );
+    const defaultPath = paths[DEFAULT_LOCALE];
+    if (defaultPath) {
+      links.push(
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(defaultPath, DEFAULT_LOCALE)}"/>`,
+      );
+    }
+    return available
+      .map(
+        (locale) =>
+          `  <url>\n    <loc>${urlFor(paths[locale]!, locale)}</loc>\n${links.join("\n")}\n  </url>`,
+      )
+      .join("\n");
   });
 
   return `<?xml version="1.0" encoding="UTF-8"?>

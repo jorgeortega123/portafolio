@@ -314,5 +314,10 @@
             ],
             "generating": "Generating..."
         }
-    }
+    },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "back": "Back to home"
+  }
 }

@@ -314,5 +314,10 @@
             ],
             "generating": "Generating..."
         }
-    }
+    },
+  "notFound": {
+    "title": "页面未找到",
+    "description": "您要查找的页面不存在或已被移动。",
+    "back": "返回首页"
+  }
 }
