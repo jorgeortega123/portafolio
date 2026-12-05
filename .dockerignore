@@ -1,8 +1,8 @@
 # Dependencias y build local
 node_modules
-.next
-.out
-.open-next
+build
+.react-router
+.wrangler
 
 # Git y metadatos
 .git

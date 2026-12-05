@@ -287,7 +287,8 @@
         "phone": "电话",
         "whatsapp": "微信",
         "whatsappMessage": "你好，我来自您的作品集...",
-        "copyright": "制作者"
+        "copyright": "制作者",
+        "blog": "博客：自动化与人工智能文章"
     },
     "projectDetail": {
         "back": "返回首页",

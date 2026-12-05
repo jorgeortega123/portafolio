@@ -287,7 +287,8 @@
         "phone": "Phone",
         "whatsapp": "Whatsapp",
         "whatsappMessage": "Hello, I come from your portfolio...",
-        "copyright": "Made by"
+        "copyright": "Made by",
+        "blog": "Blog: articles on automation and AI"
     },
     "projectDetail": {
         "back": "Back to home",

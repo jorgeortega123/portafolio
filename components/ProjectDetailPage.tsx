@@ -1,9 +1,8 @@
 import React from "react";
-import Link from "next/link";
-import Head from "next/head";
+import Link from "@/components/compat/Link";
 import Img from "./html/Img";
 import useMainContext from "@/context/useMainContext";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import ZoomComponentWithModal from "./layout/ZoomComponentWithModal";
 
 const rgbBorderStyle = `
@@ -43,11 +42,8 @@ export default function ProjectDetailPage({
 
   return (
     <>
-      <style jsx>{rgbBorderStyle}</style>
-      <Head>
-        <title>{`${title} | Jorge Ortega`}</title>
-        <meta name="description" content={description?.replace(/<[^>]*>/g, "")} />
-      </Head>
+      {/* El título y la descripción se ponen en el `meta` de la ruta. */}
+      <style dangerouslySetInnerHTML={{ __html: rgbBorderStyle }} />
 
       <div className="min-h-screen bg-[#111827]">
         {/* Hero banner con imagen de fondo */}

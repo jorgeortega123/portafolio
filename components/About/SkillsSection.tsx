@@ -1,6 +1,6 @@
 import React from "react";
 import useMainContext from "@/context/useMainContext";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import H2 from "../html/H2";
 import P from "../html/P";
 import Img from "../html/Img";

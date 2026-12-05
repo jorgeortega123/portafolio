@@ -1,0 +1,19 @@
+# Web estática (Vite + React Router con prerender) servida como Worker con
+# static assets: mismo resultado que Cloudflare Pages (_headers, 404.html, sin
+# barra final), y los dominios propios crean su DNS solos.
+#   npm run deploy   -> build + wrangler deploy
+name = "jorge-portfolio"
+account_id = "48f505082d6f5aaf4510b5b995a42b14"
+compatibility_date = "2025-07-09"
+workers_dev = true
+preview_urls = false
+# www.jorge.it.com pasa por el proxy de Cloudflare: la ruta hace que este
+# Worker responda todo y nada llegue al origen anterior (Vercel).
+routes = [{ pattern = "www.jorge.it.com/*", zone_name = "jorge.it.com" }]
+
+[assets]
+directory = "./build/client"
+# /blog sirve blog.html; /blog/ y /blog.html redirigen a /blog.
+html_handling = "auto-trailing-slash"
+# Rutas inexistentes: 404.html con estado 404.
+not_found_handling = "404-page"

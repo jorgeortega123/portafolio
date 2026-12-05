@@ -6,7 +6,7 @@ import H2 from "../html/H2";
 import P from "../html/P";
 import { Icons } from "@llampukaq/icons";
 import { dataPage } from "@/context/dataPage";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import Img from "../html/Img";
 import Aptitudes from "./Aptitudes";
 import SkillsSection from "./SkillsSection";

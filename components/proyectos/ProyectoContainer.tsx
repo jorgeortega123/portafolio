@@ -3,7 +3,7 @@ import Img from "../html/Img";
 import ContainerComponent from "./ContainerComponent";
 import useMainContext from "@/context/useMainContext";
 import { dataPage } from "@/context/dataPage";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 interface TestimonialsIn {
   title: string;
   sub: string;

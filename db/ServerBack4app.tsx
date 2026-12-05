@@ -1,13 +1,22 @@
-// Your Parse initialization configuration goes here
-// @ts-ignore
-import Parse from "parse/dist/parse.min.js";
-
-const PARSE_APPLICATION_ID = process.env.NEXT_PUBLIC_APPLICATION_ID ?? "";
+// Las variables NEXT_PUBLIC_* se siguen leyendo con el mismo nombre (vite.config.ts
+// las expone con envPrefix), así no hay que renombrarlas en Cloudflare Pages.
+const PARSE_APPLICATION_ID = import.meta.env.NEXT_PUBLIC_APPLICATION_ID ?? "";
 const PARSE_HOST_URL = "https://parseapi.back4app.com";
-const PARSE_JAVASCRIPT_KEY = process.env.NEXT_PUBLIC_JS_KEY;
-// console.log(PARSE_APPLICATION_ID, PARSE_JAVASCRIPT_KEY);
-Parse.initialize(PARSE_APPLICATION_ID, PARSE_JAVASCRIPT_KEY);
-Parse.serverURL = PARSE_HOST_URL;
+const PARSE_JAVASCRIPT_KEY = import.meta.env.NEXT_PUBLIC_JS_KEY;
+
+// Parse es un bundle UMD solo para navegador: se carga al enviar el formulario
+// para no romper el pre-renderizado.
+let parsePromise: Promise<any> | null = null;
+const loadParse = () =>
+  (parsePromise ??= import(
+    // @ts-ignore
+    "parse/dist/parse.min.js"
+  ).then((mod) => {
+    const Parse = mod.default ?? mod;
+    Parse.initialize(PARSE_APPLICATION_ID, PARSE_JAVASCRIPT_KEY);
+    Parse.serverURL = PARSE_HOST_URL;
+    return Parse;
+  }));
 
 export interface DatosFormulario {
   name: string;
@@ -63,6 +72,7 @@ export const enviarDatosFormulario = async (
         errors: dataError?.errors,
       };
     }
+    const Parse = await loadParse();
     const newMessage = new Parse.Object("Mensajes");
     newMessage.set("email", email);
     newMessage.set("message", message);

@@ -13,8 +13,8 @@ import { Icons } from "@llampukaq/icons";
 import ZoomableImage from "./layout/ZoomComponenteProduct";
 import useMainContext from "@/context/useMainContext";
 import Img from "./html/Img";
-import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { useTranslations } from "use-intl";
+import Link from "@/components/compat/Link";
 import { slugify } from "@/hooks/slugify";
 
 type Project = {

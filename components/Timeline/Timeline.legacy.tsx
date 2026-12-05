@@ -1,6 +1,6 @@
 import React from "react";
 import H2 from "../html/H2";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 interface TimelineItem {
   name: string;

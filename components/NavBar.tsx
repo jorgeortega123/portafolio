@@ -1,11 +1,11 @@
-import Link from "next/link";
+import Link from "@/components/compat/Link";
 import React, { useEffect, useState } from "react";
 import H2 from "./html/H2";
 import P from "./html/P";
 import { dataPage } from "@/context/dataPage";
 import { Divider } from "@heroui/react";
 import TranslatePageDropDown from "./actions/TranslatePage";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 export default function NavBar() {
   const t = useTranslations("nav");
@@ -69,8 +69,8 @@ export default function NavBar() {
         <div className="flex gap-4 items-center">
           <ul className="text-black gap-6 hidden sm:flex lg:gap-8 w-full items-center">
             {links.map((x, index) => (
-              <>
-                <Link className="my-auto group" href={x.link} key={index}>
+              <React.Fragment key={x.link}>
+                <Link className="my-auto group" href={x.link}>
                   <li
                     className="cursor-pointer px-3 py-2 rounded-lg hover:bg-primary-50 transition-colors duration-200"
                     key={index}
@@ -83,7 +83,7 @@ export default function NavBar() {
                 {index + 1 < links.length && (
                   <div className="w-px h-6 bg-gray-300/50"></div>
                 )}
-              </>
+              </React.Fragment>
             ))}
           </ul>
           <Link

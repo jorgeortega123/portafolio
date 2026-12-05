@@ -4,7 +4,7 @@ import P from "./html/P";
 import { dataPage } from "@/context/dataPage";
 import { Icons } from "@llampukaq/icons";
 
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import TranslatePageDropDown from "./actions/TranslatePage";
 
 function Header() {

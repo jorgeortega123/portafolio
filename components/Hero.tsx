@@ -9,7 +9,7 @@ import HandwritingAnimation from "./TypeEfecto/HandwritingAnimation";
 import NavBar from "./NavBar";
 import { dataPage } from "@/context/dataPage";
 import { ICONS, Icons } from "@llampukaq/icons";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { Wand2, Loader2 } from "lucide-react";
 import { addToast } from "@heroui/react";
 

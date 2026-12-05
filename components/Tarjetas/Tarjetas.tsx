@@ -3,7 +3,7 @@ import useMainContext from "@/context/useMainContext";
 import { Icons, ICONS } from "@llampukaq/icons";
 import React from "react";
 import Marquee from "react-fast-marquee";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import H2 from "../html/H2";
 import Starfield from "@/components/Background/Starfield";
 interface tarjeta {

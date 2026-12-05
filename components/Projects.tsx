@@ -1,5 +1,5 @@
 import useMainContext from "@/context/useMainContext";
-import Link from "next/link";
+import Link from "@/components/compat/Link";
 import React, { FC } from "react";
 
 function truncateText(text: any, maxLines = 3, maxLength = 250) {

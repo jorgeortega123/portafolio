@@ -6,7 +6,7 @@ import {
 } from "../../db/ServerBack4app";
 import { useState } from "react";
 import { Alert } from "@heroui/react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 export const FormularioContacto = () => {
   const t = useTranslations("contact.form");

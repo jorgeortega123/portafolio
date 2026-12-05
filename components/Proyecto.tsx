@@ -1,5 +1,5 @@
 import Icons from "@/style/Icons";
-import Link from "next/link";
+import Link from "@/components/compat/Link";
 import React from "react";
 import H2 from "./html/H2";
 import P from "./html/P";

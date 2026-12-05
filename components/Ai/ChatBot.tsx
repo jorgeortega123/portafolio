@@ -21,7 +21,7 @@ import {
 import { useChatMemory, MemoryMessage } from "@/hooks/useChatMemory";
 import { useIntentDetection, IntentType, DetectedIntent } from "@/hooks/useIntentDetection";
 import { useChatAction } from "@/context/ChatActionContext";
-import { useRouter } from "next/router";
+import { useLocale } from "use-intl";
 
 const API_BASE = "https://ai.jorge.it.com/ia";
 
@@ -93,8 +93,7 @@ const SUGGESTIONS = [
 ];
 
 export default function ChatBot() {
-  const router = useRouter();
-  const locale = router.locale || "es";
+  const locale = useLocale() || "es";
   const isSpanish = locale.startsWith("es");
   const { detectIntent } = useIntentDetection();
   const { generateBackground, scrollToContact } = useChatAction();

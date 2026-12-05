@@ -5,21 +5,22 @@ import {
   DropdownTrigger,
 } from "@heroui/react";
 import { Icons } from "@llampukaq/icons";
-import { useTranslations } from "next-intl";
-import { useRouter } from "next/router";
+import { useTranslations } from "use-intl";
+import { useLocation, useNavigate } from "react-router";
+import { useLocale } from "use-intl";
+import { switchLocalePath, type Locale } from "@/lib/i18n";
 import React from "react";
 
 export default function TranslatePageDropDown({ dark }: { dark?: boolean }) {
   const t = useTranslations("home");
-  const router = useRouter();
-  const { locale } = useRouter();
+  const navigate = useNavigate();
+  const { pathname, hash } = useLocation();
+  const locale = useLocale();
   const handleChangeLanguage = (lan: string) => {
-    // Cambia el locale sin redirigir al inicio
-    router.push(
-      router.asPath, // Mantiene la ruta actual
-      router.asPath, // Opcional: URL limpia (sin locale)
-      { locale: lan, scroll: false } // scroll: false evita saltar al inicio
-    );
+    // Cambia el idioma manteniendo la ruta actual y sin saltar al inicio
+    navigate(`${switchLocalePath(pathname, lan as Locale)}${hash}`, {
+      preventScrollReset: true,
+    });
   };
 
   return (

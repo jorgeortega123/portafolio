@@ -2,7 +2,8 @@ import React from "react";
 import H2 from "../html/H2";
 import P from "../html/P";
 import { dataPage } from "@/context/dataPage";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
+import Link from "@/components/compat/Link";
 
 function Footer() {
   const t = useTranslations("footer");
@@ -15,9 +16,9 @@ function Footer() {
       <div className="main-container">
         <div className="main-footer__upper">
           <div className="main-footer__row main-footer__row-1">
-            <h1 className="heading heading-sm main-footer__heading-sm">
+            <p className="heading heading-sm main-footer__heading-sm">
               <span>{t("social")}</span>
-            </h1>
+            </p>
             <div className="main-footer__social-cont">
               <a
                 target="_blank"
@@ -71,6 +72,9 @@ function Footer() {
               >
                 {t("whatsapp")}: <span>(+593) {dataPage.telefono}</span>
               </a>
+              <Link href="/blog" className="block">
+                {t("blog")}
+              </Link>
             </P>
           </div>
         </div>

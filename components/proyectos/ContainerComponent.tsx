@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import Img from "../html/Img";
 import { TestimonialsIn } from "@/interface/main";
-import Link from "next/link";
+import Link from "@/components/compat/Link";
 import { formatWords } from "@/hooks/FormatWord";
 import useMainContext from "@/context/useMainContext";
 import P from "../html/P";
@@ -49,7 +49,7 @@ export default function ContainerComponent({
   };
   return (
     <>
-      <style jsx>{rgbBorderStyle}</style>
+      <style dangerouslySetInnerHTML={{ __html: rgbBorderStyle }} />
       <main
         id={`container-pr-${index}`}
         className="relative z-[8] w-full mt-8 md:flex md:items-center xl:mt-12"
@@ -97,7 +97,7 @@ export default function ContainerComponent({
                     (skill) => skill.id.toLowerCase() == tag.toLowerCase()
                   );
                   return (
-                    <>
+                    <Fragment key={`${tag}-${tagIndex}`}>
                       {skill && (
                         <div
                           key={`${skill.id}-${tagIndex}`}
@@ -116,7 +116,7 @@ export default function ContainerComponent({
                           </p>
                         </div>
                       )}
-                  </>
+                  </Fragment>
                   );
                 })}
               </div>

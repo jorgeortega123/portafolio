@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/compat/Link";
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import H2 from "../html/H2";
@@ -6,7 +6,7 @@ import P from "../html/P";
 import { Icons } from "@llampukaq/icons";
 import { FormularioContacto } from "../Form/FormularioContacto";
 import { dataPage } from "@/context/dataPage";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { useChatAction } from "@/context/ChatActionContext";
 
 export default function ContactFormNew() {
