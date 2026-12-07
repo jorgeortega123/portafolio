@@ -4,18 +4,38 @@ import { LOCALES, MESSAGES, type Locale, localizePath } from "./i18n";
 export type Section = "proyects" | "trabajos";
 const BASE: Record<Section, string> = { proyects: "/proyecto", trabajos: "/trabajo" };
 
+export type ProjectKind = "featured" | "product" | "tool" | "early";
+export type ProjectVisual = "pipeline" | "xml" | "mcp" | "terminal" | "image";
+
 export interface Proyecto {
+  /** Clave estable entre idiomas (el título y el slug cambian según el idioma). */
+  id: string;
+  kind: ProjectKind;
+  visual: ProjectVisual;
   title: string;
+  summary: string;
+  /** HTML corto con <span class="text-bold">. */
   about: string;
+  status: string;
+  year: string;
+  role: string;
+  highlights: string[];
+  /** Pasos de la arquitectura, en orden. */
+  flow: string[];
   tags: string[];
+  /** Captura o portada; vacío si el proyecto se ilustra con un `visual` propio. */
   img: string;
   web: string;
-  repo?: string;
+  repo: string;
 }
 export interface Trabajo {
+  id: string;
   title: string;
+  role: string;
+  period: string;
   sub: string;
   description: string;
+  highlights: string[];
   tags: string[];
   link: string;
   img: string;
@@ -34,19 +54,24 @@ export function findItem(section: Section, locale: Locale, slug: string) {
   return (MESSAGES[locale][section] as { title: string }[]).find((i) => slugify(i.title) === slug);
 }
 
+/** Ruta (con idioma) de la ficha de un proyecto o trabajo. */
+export function itemPath(section: Section, locale: Locale, title: string): string {
+  return localizePath(`${BASE[section]}/${slugify(title)}`, locale);
+}
+
 /** Rutas (sin dominio) de una misma página en cada idioma. */
 export type LocalePaths = Partial<Record<Locale, string>>;
 
 /**
  * Los títulos (y por tanto los slugs) cambian según el idioma
  * ("Licoreria Spondylus" vs "Spondylus酒类专卖店"), así que cada elemento se
- * empareja entre idiomas por su imagen, o por el slug si no tiene imagen.
+ * empareja entre idiomas por su `id`.
  */
 export function pathsBySection(section: Section): LocalePaths[] {
   const groups = new Map<string, LocalePaths>();
   for (const locale of LOCALES) {
-    for (const item of MESSAGES[locale][section] as { title: string; img?: string }[]) {
-      const key = item.img || slugify(item.title);
+    for (const item of MESSAGES[locale][section] as { id: string; title: string }[]) {
+      const key = item.id;
       const path = localizePath(`${BASE[section]}/${slugify(item.title)}`, locale);
       groups.set(key, { ...groups.get(key), [locale]: path });
     }
@@ -89,10 +114,10 @@ export function portfolioSummary() {
       slug: slugify(p.title),
       url: localizePath(`/proyecto/${slugify(p.title)}`, locale),
       title: p.title,
-      description: strip(p.about),
+      description: strip(p.summary || p.about),
       tags: p.tags,
       img: p.img,
-      link: p.web,
+      link: p.web || p.repo,
     })),
   };
 }

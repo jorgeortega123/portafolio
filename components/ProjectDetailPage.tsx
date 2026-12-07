@@ -1,215 +1,181 @@
-import React from "react";
-import Link from "@/components/compat/Link";
-import Img from "./html/Img";
-import useMainContext from "@/context/useMainContext";
 import { useTranslations } from "use-intl";
-import ZoomComponentWithModal from "./layout/ZoomComponentWithModal";
+import Link from "@/components/compat/Link";
+import { dataPage } from "@/context/dataPage";
+import type { ProjectVisual as Visual } from "@/lib/portfolio";
+import { optimized } from "@/components/site/content";
+import ProjectVisual, { FlowDiagram } from "@/components/site/ProjectVisual";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Container, GithubIcon } from "@/components/site/ui";
 
-const rgbBorderStyle = `
-  @keyframes rgb-border {
-    0% { border-color: #17175a; }
-    20% { border-color: #4949a9; }
-    40% { border-color: #7777c6; }
-    60% { border-color: #4949a9; }
-    80% { border-color: #1f1f74; }
-    100% { border-color: #17175a; }
-  }
-`;
-
-interface ProjectDetailPageProps {
+export interface ProjectDetailProps {
+  kind: "featured" | "product" | "tool" | "early" | "client";
+  id: string;
   title: string;
-  subtitle?: string;
-  description: string;
+  summary?: string;
+  /** HTML corto (con <span class="text-bold">). */
+  about: string;
   tags: string[];
-  img: string;
-  web: string;
+  img?: string;
+  visual?: Visual;
+  flow?: string[];
+  highlights?: string[];
+  web?: string;
   repo?: string;
+  role?: string;
+  period?: string;
+  status?: string;
   update?: string;
+  next?: { title: string; href: string };
 }
 
-export default function ProjectDetailPage({
-  title,
-  subtitle,
-  description,
-  tags,
-  img,
-  web,
-  repo,
-  update,
-}: ProjectDetailPageProps) {
-  const { skills } = useMainContext();
+export default function ProjectDetailPage(props: ProjectDetailProps) {
   const t = useTranslations("projectDetail");
+  const { kind, id, title, summary, about, tags, img, visual, flow = [], highlights = [], web, repo, role, period, status, update, next } = props;
+
+  const meta = [
+    role && { k: t("role"), v: role },
+    period && { k: t("period"), v: period },
+    status && { k: t("status"), v: status },
+  ].filter(Boolean) as { k: string; v: string }[];
+  const hasVisual = (visual && visual !== "image") || !!img;
+  const isScreenshot = kind === "client";
 
   return (
-    <>
-      {/* El título y la descripción se ponen en el `meta` de la ruta. */}
-      <style dangerouslySetInnerHTML={{ __html: rgbBorderStyle }} />
+    <article className="bg-paper">
+      <header className="bg-ink pb-14 pt-28 text-paper lg:pt-36">
+        <Container>
+          <Link href="/#proyectos" className="eyebrow group inline-flex items-center gap-2 text-paper/55 hover:text-paper">
+            <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
+            {t("backToProjects")}
+          </Link>
+          <p className="eyebrow mt-12 text-signal">{t(`kinds.${kind}`)}</p>
+          <h1 className="display mt-4 text-balance text-[clamp(2.8rem,7.5vw,6.6rem)]">{title}</h1>
+          {summary && <p className="mt-6 max-w-2xl text-xl leading-relaxed text-paper/70">{summary}</p>}
 
-      <div className="min-h-screen bg-[#111827]">
-        {/* Hero banner con imagen de fondo */}
-        <div className="relative w-full h-[50vh] min-h-[400px] overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-primary-900/40 via-[#111827]/60 to-[#111827] z-10" />
-          <Img
-            link
-            src={img}
-            alt={title}
-            className="absolute inset-0 w-full h-full object-cover scale-105"
-          />
-          <div className="absolute inset-0 z-20 flex flex-col justify-end max-w-[1400px] mx-auto px-6 pb-12">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors mb-8 w-fit group"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="group-hover:-translate-x-1 transition-transform"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-              {t("back")}
-            </Link>
-            <p className="text-primary-300 text-sm font-medium uppercase tracking-widest mb-3">
-              Proyecto
-            </p>
-            <h1 className="text-5xl lg:text-7xl font-bold text-white leading-none tracking-tight">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="text-xl text-white/60 mt-4 max-w-2xl">{subtitle}</p>
+          <div className="mt-12 flex flex-col gap-8 border-t border-paper/15 pt-6 md:flex-row md:items-end md:justify-between">
+            {meta.length > 0 && (
+              <dl className="grid grid-cols-2 gap-x-10 gap-y-4 sm:grid-cols-3">
+                {meta.map((m) => (
+                  <div key={m.k}>
+                    <dt className="eyebrow text-paper/40">{m.k}</dt>
+                    <dd className="mt-1.5 text-sm text-paper/85">{m.v}</dd>
+                  </div>
+                ))}
+              </dl>
             )}
-          </div>
-        </div>
-
-        {/* Contenido principal */}
-        <div className="max-w-[1400px] mx-auto px-6 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Columna izquierda — descripción */}
-            <div className="lg:col-span-2 space-y-10">
-              {/* Preview imagen con zoom */}
-              <div className="group relative rounded-2xl overflow-hidden bg-gray-800/50 border border-gray-700/40 shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-600/5 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none z-10" />
-                <div className="p-4">
-                  <ZoomComponentWithModal item={{ img }} />
-                </div>
-              </div>
-
-              {/* Descripción */}
-              <div className="bg-gradient-to-br from-gray-800/30 via-gray-800/40 to-gray-900/30 backdrop-blur-sm rounded-2xl border border-gray-700/40 p-8">
-                <h2 className="text-2xl font-bold text-white mb-6">
-                  {t("about")}
-                </h2>
-                <div
-                  className="text-gray-300 text-lg leading-relaxed space-y-4 [&_span.text-bold]:text-white [&_span.text-bold]:font-semibold"
-                  dangerouslySetInnerHTML={{ __html: description }}
-                />
-              </div>
-
-              {/* Update alert */}
-              {update && (
-                <div className="relative overflow-hidden bg-amber-900/20 border border-amber-500/30 rounded-xl p-6">
-                  <div className="absolute top-0 left-0 w-1 h-full bg-amber-500" />
-                  <p className="text-amber-200 ml-3">{update}</p>
-                </div>
+            <div className="flex flex-wrap gap-3">
+              {web && web !== repo && (
+                <a
+                  href={web}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-signal px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-paper"
+                >
+                  {t("visit")} <ArrowUpRight size={16} />
+                </a>
+              )}
+              {repo && (
+                <a
+                  href={repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-paper/25 px-5 py-3 text-sm transition-colors hover:border-paper/60"
+                >
+                  <GithubIcon size={16} /> {t("code")}
+                </a>
               )}
             </div>
-
-            {/* Columna derecha — sidebar */}
-            <div className="space-y-8">
-              {/* Links de acción */}
-              <div className="bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
-                <div className="absolute -top-12 -right-12 w-40 h-40 bg-white/5 rounded-full" />
-                <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-white/5 rounded-full" />
-                <div className="relative z-10 space-y-4">
-                  <a
-                    href={web}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 bg-white text-primary-700 px-6 py-3.5 rounded-xl hover:bg-primary-50 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 w-full"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                    {t("visit")}
-                  </a>
-                  {repo && (
-                    <a
-                      href={repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 bg-white/10 border border-white/20 text-white px-6 py-3.5 rounded-xl hover:bg-white/20 transition-all duration-300 font-semibold w-full backdrop-blur-sm"
-                    >
-                      <svg className="fill-white" height="20" viewBox="0 0 16 16" width="20">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                      </svg>
-                      {t("code")}
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* Tecnologías */}
-              <div className="bg-gradient-to-br from-gray-800/30 via-gray-800/40 to-gray-900/30 backdrop-blur-sm rounded-2xl border border-gray-700/40 p-6">
-                <h3 className="text-lg font-bold text-white mb-5 flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-300">
-                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                  </svg>
-                  {t("technologies")}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {tags.map((tag, i) => {
-                    const skill = skills.find(
-                      (s) => s.id.toLowerCase() === tag.toLowerCase()
-                    );
-                    return (
-                      <div
-                        key={`tag-${i}`}
-                        className="group/tag relative flex gap-2 items-center bg-zinc-800/40 border border-zinc-700/30 text-zinc-200 px-2.5 py-1.5 rounded-lg transition-all duration-300 hover:bg-zinc-700/50"
-                      >
-                        <div className="absolute inset-0 rounded-lg border-2 border-transparent opacity-0 group-hover/tag:opacity-100 group-hover/tag:animate-[rgb-border_2s_linear_infinite] transition-opacity duration-300" />
-                        {skill?.link && (
-                          <Img
-                            className="max-w-[22px] w-full p-0.5 transition-transform duration-200 group-hover/tag:scale-105"
-                            link
-                            src={skill.link}
-                            alt={skill.id}
-                            q={10}
-                          />
-                        )}
-                        <span className="text-xs font-medium group-hover/tag:text-zinc-100 transition-colors duration-200">
-                          {skill?.id || tag}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Volver */}
-              <Link
-                href="/#projects"
-                className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-full border border-gray-700 group-hover:border-gray-500 flex items-center justify-center transition-all duration-300 group-hover:bg-gray-800">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:-translate-x-0.5 transition-transform">
-                    <path d="m15 18-6-6 6-6" />
-                  </svg>
-                </div>
-                <span className="text-sm font-medium">{t("backToProjects")}</span>
-              </Link>
-            </div>
           </div>
+        </Container>
+      </header>
+
+      {hasVisual && (
+        <div className="bg-gradient-to-b from-ink from-50% to-paper to-50%">
+          <Container>
+            <div
+              className={`overflow-hidden rounded-[1.4rem] bg-ink ring-1 ring-ink/10 ${
+                isScreenshot ? "max-h-[80vh]" : "aspect-[16/10] lg:aspect-[16/8]"
+              }`}
+            >
+              {isScreenshot && img ? (
+                <img src={optimized(img, 1800)} alt={title} className="w-full object-cover object-top" />
+              ) : (
+                <ProjectVisual project={{ id, title, img: img ?? "", visual: visual ?? "image", flow }} size="hero" />
+              )}
+            </div>
+          </Container>
         </div>
-      </div>
-    </>
+      )}
+
+      <Container className="grid gap-16 py-20 lg:grid-cols-12 lg:py-28">
+        <div className="lg:col-span-7">
+          <h2 className="eyebrow text-ink/45">{t("overview")}</h2>
+          <div className="rich-text mt-6 text-lg leading-relaxed text-ink/75" dangerouslySetInnerHTML={{ __html: about }} />
+
+          {update && (
+            <div className="mt-8 rounded-xl border border-signal/40 bg-signal/10 p-5">
+              <p className="eyebrow text-signal-700">{t("note")}</p>
+              <p className="mt-2 leading-relaxed text-ink/75">{update}</p>
+            </div>
+          )}
+
+          {highlights.length > 0 && (
+            <>
+              <h2 className="eyebrow mt-16 text-ink/45">{t("highlights")}</h2>
+              <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+                {highlights.map((h, i) => (
+                  <li key={h} className="grid grid-cols-[2.5rem_1fr] gap-4 py-4">
+                    <span className="pt-1 font-mono text-xs text-signal-600">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="leading-relaxed text-ink/80">{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+
+        <aside className="space-y-14 lg:col-span-5">
+          {flow.length > 0 && (
+            <div>
+              <h2 className="eyebrow mb-6 text-ink/45">{t("architecture")}</h2>
+              <FlowDiagram steps={flow.map((n) => ({ n }))} tone="light" />
+            </div>
+          )}
+          <div>
+            <h2 className="eyebrow text-ink/45">{t("stack")}</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <li key={tag} className="rounded-full border border-ink/15 bg-paper-50 px-3 py-1.5 font-mono text-xs text-ink/75">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </Container>
+
+      <section className="border-t border-ink/10 bg-paper">
+        <Container className="grid gap-10 py-16 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="text-2xl font-semibold tracking-tight">{t("ctaTitle")}</p>
+            <p className="mt-2 text-ink/65">{t("ctaText")}</p>
+            <a href={`mailto:${dataPage.email}`} className="link-underline mt-5 inline-block text-xl font-medium">
+              {dataPage.email}
+            </a>
+          </div>
+          {next && (
+            <Link
+              href={next.href}
+              className="group flex items-center justify-between gap-6 rounded-[1.2rem] bg-ink p-7 text-paper transition-transform duration-500 hover:-translate-y-1"
+            >
+              <span>
+                <span className="eyebrow block text-paper/45">{t("next")}</span>
+                <span className="mt-2 block text-2xl font-semibold tracking-tight">{next.title}</span>
+              </span>
+              <ArrowRight size={22} className="text-signal transition-transform group-hover:translate-x-1" />
+            </Link>
+          )}
+        </Container>
+      </section>
+    </article>
   );
 }

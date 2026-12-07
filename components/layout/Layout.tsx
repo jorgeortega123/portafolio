@@ -1,6 +1,7 @@
-import React, { ReactNode, Suspense, lazy } from "react";
-import Footer from "./Footer";
-import NavBar from "../NavBar";
+import { Suspense, lazy, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
+import SiteNav from "@/components/site/SiteNav";
+import Footer from "@/components/site/Footer";
 import ClientOnly from "@/components/compat/ClientOnly";
 
 // Solo en el navegador (antes: next/dynamic con ssr: false).
@@ -8,14 +9,9 @@ const ChatBot = lazy(() => import("@/components/Ai/ChatBot"));
 
 function Layout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <div className={` min-h-[calc(100vh_+_350px)] mb-[800px] lg:mb-[550px] `}>
-        <NavBar />
-
-        <div className={` `}>{children}</div>
-
-        {/* <div className={`min-h-[${minHeight}px] mt-[100px]`}>{children}</div> */}
-      </div>
+    <MotionConfig reducedMotion="user">
+      <SiteNav />
+      <main id="main">{children}</main>
       <Footer />
       <ClientOnly>
         {() => (
@@ -24,7 +20,7 @@ function Layout({ children }: { children: ReactNode }) {
           </Suspense>
         )}
       </ClientOnly>
-    </>
+    </MotionConfig>
   );
 }
 

@@ -16,7 +16,7 @@ export function InlineNodes({ nodes }: { nodes: Inline[] }) {
             return <Fragment key={i}>{node.value}</Fragment>;
           case "strong":
             return (
-              <strong key={i} className="font-semibold text-gray-900">
+              <strong key={i} className="font-semibold text-ink">
                 <InlineNodes nodes={node.children} />
               </strong>
             );
@@ -28,13 +28,13 @@ export function InlineNodes({ nodes }: { nodes: Inline[] }) {
             );
           case "code":
             return (
-              <code key={i} className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.9em] text-primary-700">
+              <code key={i} className="rounded bg-paper-200 px-1.5 py-0.5 font-mono text-[0.9em] text-ink">
                 {node.value}
               </code>
             );
           case "link": {
             const cls =
-              "font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 transition-colors hover:text-primary-400 hover:decoration-primary-400";
+              "font-medium text-ink underline decoration-signal/40 underline-offset-4 transition-colors hover:text-signal-600 hover:decoration-signal";
             return isInternal(node.href) ? (
               <Link key={i} to={node.href} className={cls}>
                 <InlineNodes nodes={node.children} />
@@ -55,11 +55,11 @@ function renderBlock(block: Block, key: number, photos: Record<string, PhotoInfo
   switch (block.type) {
     case "heading":
       return block.level === 2 ? (
-        <h2 key={key} id={block.id} className="scroll-mt-24 pt-6 text-2xl font-bold leading-tight text-gray-900 lg:text-[1.75rem]">
+        <h2 key={key} id={block.id} className="scroll-mt-24 pt-6 text-2xl font-bold leading-tight text-ink lg:text-[1.75rem]">
           <InlineNodes nodes={block.children} />
         </h2>
       ) : (
-        <h3 key={key} id={block.id} className="scroll-mt-24 pt-2 text-xl font-semibold text-gray-900">
+        <h3 key={key} id={block.id} className="scroll-mt-24 pt-2 text-xl font-semibold text-ink">
           <InlineNodes nodes={block.children} />
         </h3>
       );
@@ -74,7 +74,7 @@ function renderBlock(block: Block, key: number, photos: Record<string, PhotoInfo
       return (
         <Tag
           key={key}
-          className={`space-y-2 pl-6 marker:text-primary-400 ${block.ordered ? "list-decimal marker:font-semibold" : "list-disc"}`}
+          className={`space-y-2 pl-6 marker:text-signal-600 ${block.ordered ? "list-decimal marker:font-semibold" : "list-disc"}`}
         >
           {block.items.map((item, i) => (
             <li key={i} className="pl-1">
@@ -87,9 +87,9 @@ function renderBlock(block: Block, key: number, photos: Record<string, PhotoInfo
     case "table":
       return (
         // En móvil la tabla no fuerza un ancho mínimo: las celdas se ajustan.
-        <div key={key} className="overflow-x-auto rounded-xl border border-gray-200">
+        <div key={key} className="overflow-x-auto rounded-xl border border-ink/10">
           <table className="w-full border-collapse text-left text-[0.95rem]">
-            <thead className="bg-primary-50 text-gray-900">
+            <thead className="bg-paper-50 text-ink">
               <tr>
                 {block.header.map((cell, i) => (
                   <th key={i} scope="col" className="px-3 py-2.5 font-semibold sm:px-4">
@@ -100,7 +100,7 @@ function renderBlock(block: Block, key: number, photos: Record<string, PhotoInfo
             </thead>
             <tbody>
               {block.rows.map((row, r) => (
-                <tr key={r} className="border-t border-gray-200 align-top">
+                <tr key={r} className="border-t border-ink/10 align-top">
                   {row.map((cell, c) => (
                     <td key={c} className="break-words px-3 py-2.5 sm:px-4">
                       <InlineNodes nodes={cell} />
@@ -127,9 +127,9 @@ function renderBlock(block: Block, key: number, photos: Record<string, PhotoInfo
                 caption={img.caption}
                 info={photos[img.src]}
                 sizes={single ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 640px) 360px, 100vw"}
-                className={`rounded-xl bg-gray-100 ${single ? "mx-auto h-auto max-h-[75vh] w-auto max-w-full object-contain" : "aspect-[4/3] w-full object-cover"}`}
+                className={`rounded-xl bg-paper-200 ${single ? "mx-auto h-auto max-h-[75vh] w-auto max-w-full object-contain" : "aspect-[4/3] w-full object-cover"}`}
               />
-              {img.caption && <figcaption className="text-sm leading-snug text-gray-500">{img.caption}</figcaption>}
+              {img.caption && <figcaption className="text-sm leading-snug text-ink/55">{img.caption}</figcaption>}
             </figure>
           ))}
         </div>
@@ -137,8 +137,8 @@ function renderBlock(block: Block, key: number, photos: Record<string, PhotoInfo
     }
     case "tip":
       return (
-        <aside key={key} className="rounded-xl border-l-4 border-primary-400 bg-primary-50/60 px-5 py-4 text-gray-800">
-          {block.label && <strong className="mr-1 text-primary-700">{block.label}:</strong>}
+        <aside key={key} className="rounded-xl border-l-4 border-signal bg-paper-50 px-5 py-4 text-ink/85">
+          {block.label && <strong className="mr-1 text-ink">{block.label}:</strong>}
           <InlineNodes nodes={block.children} />
         </aside>
       );
@@ -150,7 +150,7 @@ function renderBlock(block: Block, key: number, photos: Record<string, PhotoInfo
       );
     case "code":
       return (
-        <pre key={key} className="overflow-x-auto rounded-xl bg-[#0f1117] p-4 text-sm leading-relaxed text-gray-100">
+        <pre key={key} className="overflow-x-auto rounded-xl bg-ink p-4 text-sm leading-relaxed text-paper">
           <code data-lang={block.lang || undefined}>{block.value}</code>
         </pre>
       );
@@ -159,7 +159,7 @@ function renderBlock(block: Block, key: number, photos: Record<string, PhotoInfo
 
 export default function Markdown({ blocks, photos }: { blocks: Block[]; photos: Record<string, PhotoInfo> }) {
   return (
-    <div className="space-y-5 text-[1.07rem] leading-[1.8] text-gray-700">
+    <div className="space-y-5 text-[1.07rem] leading-[1.8] text-ink/75">
       {blocks.map((block, i) => renderBlock(block, i, photos))}
     </div>
   );

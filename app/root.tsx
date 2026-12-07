@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -12,34 +12,12 @@ import {
 import { IntlProvider } from "use-intl";
 import { HeroUIProvider } from "@heroui/system";
 import { ToastProvider } from "@heroui/react";
-import { IconsProvider } from "@llampukaq/icons";
-import MainContextComponent from "@/context/MainContext";
 import { ChatActionProvider } from "@/context/ChatActionContext";
 import Layout from "@/components/layout/Layout";
 import { localeForPath, MESSAGES } from "@/lib/i18n";
 import NotFoundPage from "@/components/NotFoundPage";
 
-import "../style/index.css";
-import "../style/efectos.css";
-import "../style/font.css";
-import "../style/principal.css";
-
-const TAILWIND_CDN = "https://cdn.tailwindcss.com";
-
-/**
- * Algunas clases se arman en tiempo de ejecución (p. ej. w-[${n}%] en el Hero)
- * y solo las genera el Tailwind del CDN. Se carga después de hidratar: si se
- * cargara en el <head>, inyectaría estilos antes de que React hidrate y React 18
- * lo tomaría como un desajuste del HTML.
- */
-function useTailwindCdn() {
-  useEffect(() => {
-    if (document.querySelector(`script[src="${TAILWIND_CDN}"]`)) return;
-    const script = document.createElement("script");
-    script.src = TAILWIND_CDN;
-    document.head.appendChild(script);
-  }, []);
-}
+import "../style/site.css";
 
 export function Layout_({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -49,11 +27,14 @@ export function Layout_({ children }: { children: ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="google-site-verification" content="M_cN_ou4U75SrL7pIYIAmNrbWc6162q8LqcFbMJ8CCc" />
+        <meta name="theme-color" content="#0B0B14" />
         <link rel="icon" href="/assets/png/icon.png" />
+        <link rel="preload" href="/fonts/v2/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/v2/patrick-hand-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <Meta />
         <Links />
       </head>
-      <body className=" overflow-x-hidden relative ">
+      <body className="relative overflow-x-hidden">
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -66,18 +47,13 @@ export { Layout_ as Layout };
 function Providers({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const locale = localeForPath(pathname);
-  useTailwindCdn();
   return (
     <IntlProvider locale={locale} messages={MESSAGES[locale]} timeZone="America/Guayaquil">
       <HeroUIProvider>
         <ToastProvider placement="bottom-right" toastOffset={20} />
-        <IconsProvider>
-          <MainContextComponent>
-            <ChatActionProvider>
-              <Layout>{children}</Layout>
-            </ChatActionProvider>
-          </MainContextComponent>
-        </IconsProvider>
+        <ChatActionProvider>
+          <Layout>{children}</Layout>
+        </ChatActionProvider>
       </HeroUIProvider>
     </IntlProvider>
   );

@@ -7,9 +7,9 @@ export default function ArticleCard({ article, priority }: { article: Card; prio
   return (
     <Link
       to={`/blog/${article.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-[1.2rem] border border-ink/10 bg-paper-50 transition-all duration-500 hover:-translate-y-1 hover:border-ink/25"
     >
-      <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+      <div className="aspect-[16/10] overflow-hidden bg-paper-200">
         <BlogImage
           src={article.coverImage}
           alt={article.coverAlt}
@@ -19,14 +19,14 @@ export default function ArticleCard({ article, priority }: { article: Card; prio
         />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <span className="text-xs font-semibold uppercase tracking-widest text-primary-400">
+        <span className="eyebrow text-ink/50">
           {article.category ? `${article.category} · ` : ""}
           {article.readingMinutes} min de lectura
         </span>
-        <h2 className="text-lg font-bold leading-snug text-gray-900 group-hover:text-primary-600">{article.title}</h2>
-        <p className="line-clamp-3 text-sm leading-relaxed text-gray-600">{article.excerpt}</p>
+        <h2 className="text-xl font-semibold leading-snug tracking-tight text-ink group-hover:text-signal-600">{article.title}</h2>
+        <p className="line-clamp-3 text-sm leading-relaxed text-ink/65">{article.excerpt}</p>
         {article.publishedAt && (
-          <time dateTime={article.publishedAt} className="mt-auto pt-2 text-xs text-gray-400">
+          <time dateTime={article.publishedAt} className="mt-auto pt-2 font-mono text-xs text-ink/40">
             {formatDate(article.publishedAt)}
           </time>
         )}

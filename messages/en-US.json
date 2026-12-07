@@ -1,324 +1,609 @@
 {
-    "home": {
-        "contact": "Contact",
-        "subInfo": "full stack developer"
-    },
-    "disclaimers": {
-        "image-generator": {
-            "title": "Request limit reached",
-            "description": "It will reset"
-        }
-    },
-    "about": {
-        "contact": "Contact",
-        "title": "About me",
-        "greeting": "Hi, I'm ",
-        "name": "Jorge Ortega ",
-        "skills": "Skills",
-        "text": "a programmer with over 3 years of experience, including roles as a developer in companies and as a web services seller.",
-        "secondaryText": "Welcome to my portfolio! Discover the projects I've developed and learn more about my professional journey.",
-        "aptitudes": {
-            "title": "Aptitudes",
-            "subtitle": "Qualities that describe me as a professional",
-            "list": [
-                {
-                    "title": "Problem Solving",
-                    "description": "Ability to analyze complex problems and find efficient and elegant solutions."
-                },
-                {
-                    "title": "Continuous Learning",
-                    "description": "Constant growth mindset, adapting to new technologies and methodologies."
-                },
-                {
-                    "title": "Attention to Detail",
-                    "description": "Precision in code, documentation and following development best practices."
-                },
-                {
-                    "title": "Teamwork",
-                    "description": "Effective collaboration, clear communication and positive contribution to work environment."
-                }
-            ]
-        }
-    },
-    "nav": {
-        "contact": "Contact",
-        "home": "Home",
-        "about": "About me",
-        "projects": "Projects"
-    },
-    "projects": {
-        "title": "Works",
-        "subtitle": "Custom made for my clients",
-        "description": "These projects were completely made by me, under contract with clients who requested my services",
-        "mobileFocus": ""
-    },
-    "jobs": {
-        "title": "Featured Works",
-        "description": "Below, you'll find a selection of the most outstanding works I've participated in. Each project reflects my commitment to quality and innovation in software development. Specially adapted for mobile interfaces, ensuring a smooth and attractive user experience."
-    },
+  "meta": {
+    "homeTitle": "Jorge Ortega | AI & Automation Developer",
+    "homeDescription": "AI & automation developer in Quito, Ecuador: WhatsApp AI agents, ERPNext with SRI e-invoicing, n8n workflows and self-hosted infrastructure with Docker."
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Experience",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact",
+    "available": "Open to new roles",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "AI & automation developer",
+    "place": "Quito, Ecuador · remote",
+    "titleStart": "I build AI agents and automations that real teams ",
+    "titleEm": "run on every day",
+    "titleEnd": ".",
+    "typedLabel": "Focus",
     "services": [
-        "Development of automated systems",
-        "Automation workflow management",
-        "Design and creation of SQL and NoSQL databases",
-        "System and API integration",
-        "Deployment and management of cloud applications",
-        "Integration with different AI models",
-        "Integration with virtual machine platforms",
-        "Connecting different languages through REST APIs",
-        "Optimization and maintenance of existing applications"
+      "AI agents that serve customers on WhatsApp",
+      "ERPNext with Ecuador's SRI e-invoicing",
+      "automations with n8n, webhooks and REST APIs",
+      "self-hosted servers with Docker, Dokploy and Traefik",
+      "MCP servers that connect AI to real data",
+      "integrations between systems that never talked"
     ],
-    "personalProjects": {
-        "title": "Personal Projects",
-        "subtitle": "Learn a little more about me with these",
-        "description": "Developed when I was approximately 16-18 years old, they helped me forge the logic that should be behind each solution, they are projects that I developed while I was in high school conditions",
-        "visit": "Visit",
-        "code": "Code",
-        "seeMore": "See more",
-        "close": "Close"
+    "ctaCase": "See the featured case",
+    "ctaProjects": "Projects",
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "bg": {
+      "label": "AI-generated background",
+      "current": "Prompt",
+      "defaultPrompt": "an angry cat staring at the Leaning Tower of Pisa",
+      "try": "Describe a scene and the AI repaints this background.",
+      "placeholder": "northern lights over the Cotopaxi volcano…",
+      "button": "Generate",
+      "generating": "Generating…",
+      "engine": "FLUX.2 on Cloudflare Workers AI",
+      "reset": "Reset",
+      "error": "The image couldn't be generated. Please try again.",
+      "suggestions": [
+        "Snowy mountains under the northern lights at night",
+        "Quito at night seen from El Panecillo, cinematic",
+        "'hello world' written in smoke by a small plane across a starry sky"
+      ]
     },
-    "contact": {
-        "title": "Let's Talk",
-        "subtitle": "Thanks for stopping by. Reach out directly or send me a message below.",
-        "location": "Quito, Pichincha, Ecuador.",
-        "form": {
-            "name": {
-                "label": "Name",
-                "placeholder": "Example name",
-                "required": "Name is required",
-                "invalid": "Please enter a valid name"
-            },
-            "email": {
-                "label": "Email",
-                "placeholder": "example123@email.com",
-                "required": "Email is required",
-                "invalid": "Invalid email"
-            },
-            "message": {
-                "label": "Message",
-                "placeholder": "Hello, I would like to know more information.",
-                "required": "Message is required",
-                "tooShort": "Please expand your message"
-            },
-            "submit": "Send message",
-            "success": {
-                "title": "Thanks for your message!",
-                "description": "I'll get back to you as soon as possible."
-            }
-        }
-    },
-    "experience": {
-        "title": "My Journey",
-        "eyebrow": "Experience",
-        "subtitle": "Vestibulum diam nunc",
-        "trabajos": [
-            {
-                "name": "Mendieta Holding",
-                "date": "April 2026 - Present",
-                "role": "IT Management",
-                "info": "Comprehensive management of the technology infrastructure: Linux VPS server administration, domain configuration, DNS and SSL certificates. Deployment and maintenance of web services with Docker, CI/CD pipelines and automated backups. Web application development (React, Next.js, Node.js) for internal operations. Microsoft 365 administration, corporate networks, technical support and information security policies."
-            },
-            {
-                "name": "Megamobilier Ecuador",
-                "date": "February 2026 - April 2026",
-                "role": "Systems Director",
-                "info": "Design and management of the systems architecture: VPS server provisioning, domain configuration, cloud services and production infrastructure deployment. Full-stack development (React, Next.js, TypeScript, Node.js) of e-commerce platforms and internal management tools (inventory, ERP). Technical team leadership, code standard definition, architecture reviews and agile methodologies for continuous product delivery."
-            },
-            {
-                "name": "Supermercados D'Ley",
-                "date": "August 2025 - November 2025",
-                "role": "UI/UX Developer - Digital Marketing",
-                "info": "Design creation for a supermarket application, including mockups, wireframes, and product layout throughout the app without overwhelming the user experience. Additionally, creation of social media posts."
-            },
-            {
-                "name": "Jandrea.art",
-                "role": "Frontend Developer",
-                "date": "January 2025 - August 2025 (4 months)",
-                "info": "Digital catalog with options to edit, upload, and delete products. Additionally, a billing system was designed to easily issue sales receipts. Logic was also implemented to print coupon codes on invoices, which are scanned via QR."
-            },
-            {
-                "name": "Licorería Spondylus",
-                "role": "Full Stack Developer - Graphic Design",
-                "date": "January 2025 - August 2025 (4 months)",
-                "info": "Digital catalog with options to edit, upload, and delete products. Additionally, a billing system was designed to easily issue sales receipts. Logic was also implemented to print coupon codes on invoices, scanned via QR."
-            },
-            {
-                "name": "Llampukaq Technology",
-                "role": "Frontend Developer",
-                "date": "July 2021 - February 2023 (1 year 8 months)",
-                "info": "Improved user interface through schematic design models. Modeled and created reusable components with TypeScript typing and established communication between them, following an exponentially scalable structure."
-            }
-        ]
-    },
-    "nombre": "Jorge Ortega",
-    "email": "contacto@jorge.it.com",
-    "telefono": "096 271 6235",
-    "social": {
-        "github": "https://github.com/jorgeortega123",
-        "linkedin": "https://www.linkedin.com/in/jorge-ortega-quito/"
-    },
-    "cards": {
-        "title": "My knowledge ",
-        "title_split": "in different areas",
-        "subtitle": "The projects I've worked on cover these three necessary areas to develop custom pages.",
-        "frontend": {
-            "title": "Frontend",
-            "description": "Able to develop readable interfaces adaptable to any page context"
-        },
-        "backend": {
-            "title": "Backend",
-            "description": "Create scalable infrastructures following clean code best practices"
-        },
-        "services": {
-            "title": "Services/Platforms",
-            "description": "Able to handle platforms for service and API integration in an optimal way"
-        }
-    },
-    "trabajos": [
-        {
-            "title": "Licoreria Spondylus",
-            "sub": "Ecommerce for liquor sales",
-            "update": "Update: MONGO REALM was discontinued, also the liquor store closed its doors and with it the project was abandoned because it is not viable to migrate from BaaS",
-            "description": "Web application that allows the purchase of beverages. This project consisted of adapting a physical store to an online store, managing all corresponding parameters such as inventory, prices, discounts, among others. It also includes the integration of an API with a messaging service for beverage delivery.",
-            "tags": [
-                "React",
-                "NextJs",
-                "TypeScript",
-                "MongoDb",
-                "MongoREALM",
-                "MongoAtlas",
-                "Tailwindcss",
-                "Realm",
-                "Cloudflare",
-                "PedidoYaEnvios-Api"
-            ],
-            "link": "https://spondylus.pages.dev/",
-            "img": "https://www.jorge.it.com/assets/cases/casoLicoreria.jpg"
-        },
-        {
-            "title": "Jandrea",
-            "sub": "Ecommerce for selling services like Laser Cutting, 3D Printing and other customizable objects",
-            "description": "Web app focused on an interactive catalog. I still continue providing certain visual improvements and interface optimization. Along with the page, I also carried out social media marketing to boost online sales",
-            "tags": [
-                "React",
-                "NextJs",
-                "TypeScript",
-                "MongoDb",
-                "MongoAtlas",
-                "Realm",
-                "Cloudflare",
-                "Firebase"
-            ],
-            "link": "https://www.jandrea.art/",
-            "img": "https://www.jorge.it.com/assets/cases/casoJandrea.jpg"
-        }
+    "scroll": "Scroll"
+  },
+  "disclaimers": {
+    "image-generator": {
+      "title": "Request limit reached",
+      "description": "Resets today at",
+      "tomorrow": "Resets tomorrow at",
+      "later": "Resets on",
+      "at": "at",
+      "default": "Please try again later."
+    }
+  },
+  "impact": {
+    "label": "In production",
+    "title": "Numbers from systems I built and ran",
+    "items": [
+      { "value": 450, "prefix": "~", "suffix": "", "label": "conversations a month handled by AI agents on WhatsApp", "source": "Holding Mendieta · 2026" },
+      { "value": 250, "prefix": "~", "suffix": "", "label": "e-invoices a month authorized by Ecuador's SRI from ERPNext", "source": "Holding Mendieta · 2026" },
+      { "value": 8, "prefix": "", "suffix": "", "label": "salespeople working from a single shared WhatsApp inbox", "source": "Holding Mendieta · 2026" },
+      { "value": 4, "prefix": "", "suffix": "+", "label": "years building software that real teams use", "source": "Since 2021" }
+    ]
+  },
+  "about": {
+    "label": "Profile",
+    "statement": [
+      { "t": "I'm Jorge Ortega, a software developer in Quito. I design, build and run systems where AI " },
+      { "em": "does real work" },
+      { "t": ": serving customers, logging sales and issuing invoices." }
     ],
-    "proyects": [
-          {
-            "img": "https://placehold.co/1200x800/0f172a/34d399?text=SRI+Facturacion+API",
-            "title": "SRI Facturación API",
-            "about": "Open-source <span class=\"text-bold\">REST API</span> to authorize electronic receipts with the <span class=\"text-bold\">SRI (Ecuador)</span>: generates the <span class=\"text-bold\">XML</span> per the official schemas, signs it with <span class=\"text-bold\">XAdES</span> using digital signatures (.p12), and submits it to the SRI's <span class=\"text-bold\">SOAP web services</span> in <span class=\"text-bold\">test and production</span> environments. Ready to deploy with <span class=\"text-bold\">Docker Compose</span>, ships with a sample payload and <span class=\"text-bold\">Cloudflare R2</span> storage.",
-            "tags": ["TypeScript","NodeJs","Docker","Express"],
-            "web": "https://github.com/jorgeortega123/sri-facturacion-api",
-            "repo": "https://github.com/jorgeortega123/sri-facturacion-api",
-            "onGroup": false
-          },
-        {
-            "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1686773569/Frame_2_ixg8vx.png",
-            "title": "Jet Match",
-            "about": "Record your <span class=\"text-bold\">routines </span> and <span class=\"text-bold\">bank loans</span> in a visual and motivating way. With this application, you can <span class=\"text-bold\">paint</span> a picture for each interaction you make, thus seeing your progress and achievements tangibly.",
-            "tags": [
-                "NextJs",
-                "React",
-                "TypeScript",
-                "PostgreeSQL"
-            ],
-            "web": "https://jetmatch.pages.dev",
-            "repo": "https://github.com/jorgeortega123/JetMatch",
-            "onGroup": false
-        },
-        {
-            "title": "My Money",
-            "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1688088931/Frame_1_qdkriy.png",
-            "about": "A digital wallet that allows managing the user's <span class=\"text-bold\">personal expenses</span> over a certain time. It stores all user <span class=\"text-bold\">transactions</span> in history through fixed and variable costs and expenses that allow <span class=\"text-bold\">data science</span> with the obtained information.",
-            "tags": [
-                "React",
-                "Typescript",
-                "Express",
-                "TailwindCss",
-                "TelegramApi",
-                "GoogleApi"
-            ],
-            "web": "https://mymoneyapp.pages.dev/app/myMoney",
-            "repo": "https://github.com/jorgeortega123/MyMoneyApp",
-            "onGroup": false
-        },
-        {
-            "title": "CountDowns",
-            "about": "Website that allows creating <span class=\"text-bold\">countdowns</span>, whether to remember an <span class=\"text-bold\">important date</span> or to keep track of how many days are left until a specific date happens. It has predefined countdowns. Such as <span class=\"text-bold\">astronomical events</span>, holidays and <span class=\"text-bold\">world events</span>.",
-            "tags": [
-                "react",
-                "BackApp",
-                "Parse",
-                "MongoDb"
-            ],
-            "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1674605659/Frame_4_xzpybs.png",
-            "web": "https://countdown-holidays.pages.dev/",
-            "repo": "https://github.com/jorgeortega123/countdown",
-            "onGroup": false
-        },
-        {
-            "title": "Files Manager",
-            "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1670433485/Frame_2_2_jvxcat.png",
-            "about": "Simple application created from <span class=\"text-bold\">Batch Scripting</span> (Windows) that managed documents (.docx, .pdf) in folders named after school subjects. At the beginning of the <span class=\"text-bold\">pandemic</span> I developed this as a method to make the new <span class=\"text-bold\">online mode</span> at school easier.",
-            "tags": [
-                "Batch",
-                "Python",
-                "Windows"
-            ],
-            "web": "https://github.com/jorgeortega123/Files-manager",
-            "repo": "https://github.com/jorgeortega123/Files-manager",
-            "onGroup": false
-        }
+    "body": [
+      "In 2026 I was Head of Systems at Holding Mendieta: I rolled out ERPNext with Ecuador's SRI e-invoicing, shipped AI agents connected to WhatsApp and the CRM to production, and ran the infrastructure on our own servers.",
+      "Since 2021 I've been co-founder of Llampukaq, where we build custom software for SMBs and our own products such as Velozchat and Commently. I work end to end: from the agent and the prompt to the webhook, the database, the server and the UI."
     ],
-    "footer": {
-        "social": "Social",
-        "description": "Full Stack Developer in Quito",
-        "email": "Email",
-        "phone": "Phone",
-        "whatsapp": "Whatsapp",
-        "whatsappMessage": "Hello, I come from your portfolio...",
-        "copyright": "Made by",
-        "blog": "Blog: articles on automation and AI"
-    },
-    "projectDetail": {
-        "back": "Back to home",
-        "backToProjects": "Back to projects",
-        "about": "About this project",
-        "technologies": "Technologies used",
-        "visit": "Visit website",
-        "code": "Source code"
-    },
-    "aiSegments": {
-        "image-generator": {
-            "question": "What if... we change the background?",
-            "primaryButton": "Generate image",
-            "title": "Change wallpaper with AI",
-            "label": "Describe the background you want to generate",
-            "enterKeyDisclaimer": "Press Enter to generate or Escape to cancel",
-            "cancelButton": "Cancel",
-            "enterButton": "Generate new background",
-            "defaultInputs": [
-                "a 'hello world' written with condensed gas coming out of a small plane in a starry night sky with handwritten calligraphy",
-                "Snowy mountains with aurora borealis in the night sky",
-                "the Star Wars logo remade as graffiti on an urban wall",
-                "an angry cat looking at the Leaning Tower of Pisa"
-            ],
-            "generating": "Generating..."
-        }
-    },
+    "facts": [
+      { "k": "Role", "v": "AI & automation developer" },
+      { "k": "Based in", "v": "Quito, Ecuador · UTC−5" },
+      { "k": "Work", "v": "Remote or on-site" },
+      { "k": "Languages", "v": "Spanish (native) · English B1, studying for B2" },
+      { "k": "Studies", "v": "Software Development, ISMAC (in progress)" },
+      { "k": "Status", "v": "Open to new roles" }
+    ],
+    "capLabel": "What I do",
+    "capTitle": "Six areas, one goal: it has to work in production.",
+    "capabilities": [
+      {
+        "title": "AI agents",
+        "text": "Agents built with LangGraph and FastAPI that chat on WhatsApp, query the ERP and log leads with zero manual data entry.",
+        "tools": ["LangGraph", "LangChain", "FastAPI", "MCP", "OpenRouter"]
+      },
+      {
+        "title": "Automation",
+        "text": "n8n workflows, webhooks and REST APIs for quotes, sales orders, inventory, marketing and accounting.",
+        "tools": ["n8n", "Webhooks", "REST APIs", "WhatsApp Business API", "Chatwoot"]
+      },
+      {
+        "title": "ERP & e-invoicing",
+        "text": "ERPNext for accounting, sales and inventory, integrated with Ecuador's SRI e-invoicing and XAdES-BES signatures.",
+        "tools": ["ERPNext", "Frappe", "Frappe CRM", "SRI"]
+      },
+      {
+        "title": "Backend & APIs",
+        "text": "Services in Python and TypeScript, SQL and NoSQL databases, ORMs and message queues.",
+        "tools": ["Python", "TypeScript", "Hono", "Laravel", "Prisma", "Drizzle"]
+      },
+      {
+        "title": "Infrastructure",
+        "text": "Self-hosted Linux servers with Docker, Dokploy and Traefik (SSL), DNS and deployments on Cloudflare.",
+        "tools": ["Linux", "Docker", "Dokploy", "Traefik", "Cloudflare", "SSH"]
+      },
+      {
+        "title": "Product & frontend",
+        "text": "Interfaces in React and TypeScript, and UX design in Figma when the product needs it.",
+        "tools": ["React", "TypeScript", "Tailwind CSS", "React Router", "Figma"]
+      }
+    ]
+  },
+  "stack": {
+    "label": "Stack in production"
+  },
+  "case": {
+    "label": "Featured case",
+    "company": "Holding Mendieta",
+    "formerly": "formerly Megamobilier",
+    "role": "Head of Systems",
+    "period": "Feb — Nov 2026",
+    "titleStart": "From scattered chats and hand-typed invoices to ",
+    "titleEm": "a system that runs itself",
+    "titleEnd": ".",
+    "context": "The goal: every WhatsApp conversation, every sale and every invoice had to end up in one system, with nothing typed twice and Ecuador's SRI e-invoicing fully handled.",
+    "builtLabel": "What I built",
+    "built": [
+      "ERPNext for accounting, sales, inventory and invoicing, integrated with SRI e-invoicing: authorized XML and RIDE PDFs from an in-house print server written in TypeScript.",
+      "AI agents built with LangGraph and FastAPI, connected to WhatsApp and ERPNext, that handle conversations and log leads in the CRM.",
+      "A shared WhatsApp inbox for the sales team, with chatbots and automatic lead routing.",
+      "Automations with n8n, webhooks and REST APIs for quotes, sales orders, inventory, marketing, accounting and logistics.",
+      "The infrastructure: Linux VPS with Docker, Dokploy and Traefik with SSL."
+    ],
+    "resultLabel": "Outcome",
+    "results": [
+      { "v": "~450", "l": "conversations a month handled by AI" },
+      { "v": "~250", "l": "e-invoices a month" },
+      { "v": "8", "l": "salespeople in a single inbox" }
+    ],
+    "flowLabel": "How it flows",
+    "flow": [
+      { "n": "WhatsApp", "d": "Customers message the company number" },
+      { "n": "AI agent", "d": "LangGraph + FastAPI understands, replies and qualifies" },
+      { "n": "Shared inbox", "d": "Automatic routing to the right salesperson" },
+      { "n": "ERPNext", "d": "CRM, quote, sales order and inventory" },
+      { "n": "n8n", "d": "Webhooks and workflows between systems" },
+      { "n": "SRI", "d": "Signed, authorized XML and RIDE PDF" }
+    ],
+    "stackLabel": "Stack",
+    "stack": ["ERPNext", "Frappe", "LangGraph", "FastAPI", "Python", "TypeScript", "n8n", "WhatsApp Business API", "Docker", "Dokploy", "Traefik"],
+    "cta": "See the AI agent in detail"
+  },
+  "experience": {
+    "label": "Experience",
+    "titleStart": "Where I've ",
+    "titleEm": "built",
+    "titleEnd": ".",
+    "now": "Now",
+    "items": [
+      {
+        "period": "Feb 2026 — Nov 2026",
+        "role": "Head of Systems",
+        "company": "Holding Mendieta",
+        "note": "formerly Megamobilier",
+        "text": "ERPNext with SRI e-invoicing (~250 invoices a month), AI agents on WhatsApp (~450 conversations a month), a shared inbox for 8 salespeople, n8n automations and VPS infrastructure.",
+        "tags": ["ERPNext", "LangGraph", "FastAPI", "n8n", "Docker", "Traefik"]
+      },
+      {
+        "period": "Jul 2021 — Now",
+        "role": "Co-founder",
+        "company": "Llampukaq SAS",
+        "note": "",
+        "text": "Custom software for SMBs and our own SaaS products: Velozchat (WhatsApp and Instagram support), Bookings (appointment scheduling) and Commently (automatic Instagram DMs). Frontend in React and TypeScript; website and admin panel in React 19 and Tailwind on Cloudflare Pages.",
+        "tags": ["React", "TypeScript", "Tailwind CSS", "Cloudflare"]
+      },
+      {
+        "period": "Aug 2025 — Nov 2025",
+        "role": "UX Designer & Digital Marketing",
+        "company": "Supermercados D'Ley",
+        "note": "",
+        "text": "UX design for the supermarket app in Figma: wireframes, mockups and product catalog structure.",
+        "tags": ["Figma", "UX"]
+      },
+      {
+        "period": "Jan 2025 — Aug 2025",
+        "role": "Full Stack Developer",
+        "company": "Jandrea",
+        "note": "",
+        "text": "Web catalog management system with full CRUD and an invoicing module: sales receipts and printed coupons with QR codes.",
+        "tags": ["React", "TypeScript", "Hono", "Cloudflare"]
+      },
+      {
+        "period": "Mar 2024 — Jul 2024",
+        "role": "E-commerce Developer",
+        "company": "Licorería Spondylus",
+        "note": "",
+        "text": "Online store with frontend and backend for order management, deliveries through the PedidosYa API and payments with PayPhone and PayPal.",
+        "tags": ["Next.js", "TypeScript", "MongoDB"]
+      }
+    ],
+    "eduLabel": "Education",
+    "education": [
+      { "period": "2025 — in progress", "title": "Software Development", "place": "ISMAC University Institute · online" },
+      { "period": "2022 — 2024", "title": "Computer Science (3 semesters)", "place": "Central University of Ecuador" }
+    ]
+  },
+  "projects": {
+    "label": "Projects",
+    "titleStart": "Things I designed, built and ",
+    "titleEm": "shipped to production",
+    "titleEnd": ".",
+    "intro": "Open source, our own products and tools born from a real problem, mine or a client's.",
+    "featuredLabel": "Featured",
+    "productsLabel": "Llampukaq products",
+    "toolsLabel": "Open-source tools",
+    "clientsLabel": "Client work",
+    "earlyLabel": "Early projects",
+    "earlyText": "Built in high school, between 16 and 18. That's where I learned to finish what I start.",
+    "details": "View details",
+    "code": "Code",
+    "live": "Live site",
+    "private": "Private"
+  },
+  "blog": {
+    "label": "Blog",
+    "titleStart": "Notes from ",
+    "titleEm": "production",
+    "titleEnd": ".",
+    "intro": "I write about what I ship: AI agents, e-invoicing, automation and infrastructure. Real examples, no filler.",
+    "all": "All articles",
+    "minutes": "min read",
+    "soon": "In progress",
+    "langNote": "Articles are written in Spanish.",
+    "upcoming": [
+      { "category": "AI", "title": "A WhatsApp AI agent: how it works inside a real company" },
+      { "category": "ERP & e-invoicing", "title": "How an SRI electronic receipt gets signed and authorized (XAdES-BES, step by step)" },
+      { "category": "Infrastructure", "title": "Your own server with Docker, Dokploy and Traefik" }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "titleStart": "Shall we build ",
+    "titleEm": "something",
+    "titleEnd": "?",
+    "text": "I'm open to software development roles —remote or in Quito— where AI and automation move real metrics. Email me directly or leave a message.",
+    "emailLabel": "Email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "location": "Quito, Ecuador",
+    "localTime": "Local time",
+    "elsewhere": "Elsewhere",
+    "formTitle": "Send me a message",
+    "form": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Your name",
+        "required": "Name is required",
+        "invalid": "Please enter a valid name"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "you@company.com",
+        "required": "Email is required",
+        "invalid": "Invalid email"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Tell me about the role or the project.",
+        "required": "Message is required",
+        "tooShort": "Please write a bit more"
+      },
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": {
+        "title": "Thanks for your message!",
+        "description": "I'll get back to you as soon as possible."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "AI & automation developer in Quito, Ecuador.",
+    "built": "Designed and built by me with React Router, Cloudflare Workers and a bit of AI.",
+    "source": "Source code",
+    "backToTop": "Back to top",
+    "rights": "All rights reserved."
+  },
+  "projectDetail": {
+    "back": "Back to home",
+    "backToProjects": "All projects",
+    "overview": "About the project",
+    "highlights": "Highlights",
+    "stack": "Technologies",
+    "architecture": "Architecture",
+    "visit": "Visit site",
+    "code": "Source code",
+    "role": "Role",
+    "period": "Period",
+    "status": "Status",
+    "note": "Note",
+    "next": "Next",
+    "ctaTitle": "Want something similar?",
+    "ctaText": "Email me and I'll walk you through how I built it and what I'd change today.",
+    "kinds": {
+      "featured": "Featured project",
+      "product": "Product",
+      "tool": "Open-source tool",
+      "early": "Early project",
+      "client": "Client work"
+    }
+  },
   "notFound": {
     "title": "Page not found",
-    "description": "The page you are looking for does not exist or has been moved.",
+    "description": "The page you're looking for doesn't exist or has been moved.",
     "back": "Back to home"
-  }
+  },
+  "trabajos": [
+    {
+      "id": "spondylus",
+      "title": "Licoreria Spondylus",
+      "role": "E-commerce Developer",
+      "period": "Mar — Jul 2024",
+      "sub": "E-commerce for a liquor store",
+      "update": "Update: MongoDB Realm was discontinued and the store closed its doors; the project was archived because migrating off the BaaS wasn't viable.",
+      "description": "Online store with frontend and backend for order management: it took a physical store online with inventory, pricing and discounts. It integrates the PedidosYa API for deliveries and PayPhone and PayPal for payments.",
+      "highlights": [
+        "Order, inventory, pricing and discount management.",
+        "Home delivery through the PedidosYa API.",
+        "Online payments with PayPhone and PayPal."
+      ],
+      "tags": ["React", "Next.js", "TypeScript", "MongoDB", "Realm", "Tailwind CSS", "Cloudflare"],
+      "link": "https://spondylus.pages.dev/",
+      "img": "https://www.jorge.it.com/assets/cases/casoLicoreria.jpg"
+    },
+    {
+      "id": "jandrea",
+      "title": "Jandrea",
+      "role": "Full Stack Developer",
+      "period": "Jan — Aug 2025",
+      "sub": "E-commerce for laser cutting, 3D printing and custom products",
+      "description": "Web catalog management system with full product CRUD and an invoicing module: sales receipts and printed coupons with QR codes. Beyond the site, I helped with social media marketing to boost online sales.",
+      "highlights": [
+        "Interactive catalog with full product CRUD.",
+        "Invoicing module with sales receipts.",
+        "Printed coupons with QR codes scanned from the invoice."
+      ],
+      "tags": ["React", "Next.js", "TypeScript", "Hono", "SQLite", "Cloudflare", "Firebase"],
+      "link": "https://www.jandrea.art/",
+      "img": "https://www.jorge.it.com/assets/cases/casoJandrea.jpg"
+    }
+  ],
+  "proyects": [
+    {
+      "id": "whatsapp-agent",
+      "kind": "featured",
+      "visual": "pipeline",
+      "title": "WhatsApp AI Agent",
+      "summary": "LangGraph and FastAPI agents that handle ~450 conversations a month and log every lead in the ERPNext CRM.",
+      "about": "AI agents built with <span class=\"text-bold\">LangGraph</span> and <span class=\"text-bold\">FastAPI</span>, connected to <span class=\"text-bold\">WhatsApp</span> and <span class=\"text-bold\">ERPNext</span>. They handle around <span class=\"text-bold\">450 conversations a month</span> and log every lead in the CRM with no manual data entry, so the sales team can spend its time closing deals. It's a private project running in production, built as Head of Systems at Holding Mendieta.",
+      "status": "In production · private",
+      "year": "2026",
+      "role": "Design, development and operations",
+      "highlights": [
+        "~450 conversations a month handled by the agent.",
+        "Leads logged in the ERPNext CRM with no manual data entry.",
+        "Integrated with the sales team's shared inbox (8 people) and automatic lead routing.",
+        "Deployed on self-hosted infrastructure with Docker, Dokploy and Traefik."
+      ],
+      "flow": ["WhatsApp", "FastAPI", "LangGraph", "ERPNext CRM"],
+      "tags": ["LangGraph", "FastAPI", "Python", "WhatsApp Business API", "ERPNext", "Docker"],
+      "img": "",
+      "web": "",
+      "repo": ""
+    },
+    {
+      "id": "sri-api",
+      "kind": "featured",
+      "visual": "xml",
+      "title": "SRI Facturación API",
+      "summary": "Open-source REST API that generates, signs (XAdES-BES) and authorizes electronic receipts with Ecuador's tax authority (SRI).",
+      "about": "An <span class=\"text-bold\">open-source</span> REST API built with <span class=\"text-bold\">Hono</span> and <span class=\"text-bold\">TypeScript</span> for e-invoicing with <span class=\"text-bold\">Ecuador's SRI</span>. It takes a JSON payload, generates the <span class=\"text-bold\">XML</span> following the official schemas, signs it with <span class=\"text-bold\">XAdES-BES</span> using the .p12 certificate, validates it and gets it authorized by the SRI web services, in test or production environments. It can also query and download already-authorized receipts, and it ships with <span class=\"text-bold\">Docker Compose</span>.",
+      "status": "Open source",
+      "year": "2026",
+      "role": "Author",
+      "highlights": [
+        "Six receipt types: invoice, purchase settlement, credit and debit notes, delivery guide and withholding.",
+        "XAdES-BES signature with a .p12 digital certificate.",
+        "End-to-end flow: JSON → XML → signature → validation → authorization.",
+        "Test and production environments; Docker Compose ready."
+      ],
+      "flow": ["JSON", "XML", "XAdES-BES signature", "Validation", "SRI authorization"],
+      "tags": ["TypeScript", "Hono", "Node.js", "XAdES-BES", "SOAP", "Docker"],
+      "img": "",
+      "web": "https://github.com/jorgeortega123/api-sri",
+      "repo": "https://github.com/jorgeortega123/api-sri"
+    },
+    {
+      "id": "portfolio",
+      "kind": "featured",
+      "visual": "mcp",
+      "title": "jorge.it.com",
+      "summary": "This site: static on Cloudflare, with an AI-painted background, a chatbot and an MCP server so Claude can draft the blog.",
+      "about": "The portfolio you're looking at is a project too. The frontend is built with <span class=\"text-bold\">React Router 7</span> and <span class=\"text-bold\">pre-rendered</span> in 3 languages for Cloudflare. The backend is a <span class=\"text-bold\">Cloudflare Worker with Hono</span>, <span class=\"text-bold\">D1</span> and <span class=\"text-bold\">R2</span>: it generates the hero background with <span class=\"text-bold\">FLUX on Workers AI</span>, answers the chatbot through <span class=\"text-bold\">OpenRouter</span> and exposes an <span class=\"text-bold\">MCP server with OAuth</span> that Claude uses from claude.ai to draft blog posts. A validator checks every draft and, on publish, a deploy hook rebuilds the site.",
+      "status": "In production · open source",
+      "year": "2026",
+      "role": "Design and development",
+      "highlights": [
+        "Hero background generated by AI from a prompt (FLUX on Workers AI, rate limited).",
+        "A chatbot that detects intent and acts on the page: it scrolls to a section or changes the background.",
+        "An MCP server with OAuth and 10 tools: Claude reads the style guide, searches real photos and saves drafts.",
+        "A quality validator and deploy-hook publishing: the blog rebuilds itself.",
+        "Technical SEO: hreflang, JSON-LD, sitemap and llms.txt."
+      ],
+      "flow": ["claude.ai", "MCP + OAuth", "Worker · Hono", "D1 · R2", "Deploy hook", "Static site"],
+      "tags": ["React Router 7", "TypeScript", "Hono", "Cloudflare Workers", "D1", "R2", "Workers AI", "MCP", "OAuth"],
+      "img": "",
+      "web": "https://www.jorge.it.com",
+      "repo": "https://github.com/jorgeortega123/portafolio"
+    },
+    {
+      "id": "velozchat",
+      "kind": "product",
+      "visual": "image",
+      "title": "Velozchat",
+      "summary": "One inbox for WhatsApp, Instagram, Messenger, TikTok and email. The bot understands text, audio, images and documents and routes every chat to the right salesperson.",
+      "about": "A <span class=\"text-bold\">Llampukaq</span> product, the company I co-founded. It brings <span class=\"text-bold\">WhatsApp, Instagram, Messenger, TikTok and email</span> into a single inbox; the AI bot understands <span class=\"text-bold\">text, audio, images and documents</span> and routes each customer to the right salesperson.",
+      "status": "Product · Llampukaq",
+      "year": "",
+      "role": "Co-founder",
+      "highlights": [
+        "Omnichannel inbox: WhatsApp, Instagram, Messenger, TikTok and email.",
+        "AI bot that understands text, audio, images and documents.",
+        "Automatic routing of every chat to the right salesperson."
+      ],
+      "flow": [],
+      "tags": ["AI", "WhatsApp", "Instagram", "React", "TypeScript"],
+      "img": "https://llampukaq.com/og/productos-velozchat.png",
+      "web": "https://llampukaq.com/productos/velozchat",
+      "repo": ""
+    },
+    {
+      "id": "commently",
+      "kind": "product",
+      "visual": "image",
+      "title": "Commently",
+      "summary": "Instantly DMs anyone who comments a keyword on your Instagram posts or reels.",
+      "about": "A <span class=\"text-bold\">Llampukaq</span> product: when someone comments a <span class=\"text-bold\">keyword</span> on an <span class=\"text-bold\">Instagram</span> post or reel, they instantly get a <span class=\"text-bold\">direct message</span> with the link or info they asked for, using Meta's official API.",
+      "status": "Product · Llampukaq",
+      "year": "",
+      "role": "Co-founder",
+      "highlights": [
+        "Automatic DM replies based on the comment's keyword.",
+        "Works on posts and reels.",
+        "Built on Meta's official API."
+      ],
+      "flow": [],
+      "tags": ["Instagram", "Meta API", "Automation"],
+      "img": "https://llampukaq.com/og/productos-commently.png",
+      "web": "https://llampukaq.com/productos/commently",
+      "repo": ""
+    },
+    {
+      "id": "r2-file-api",
+      "kind": "tool",
+      "visual": "terminal",
+      "title": "R2 File API",
+      "summary": "Upload any file with a single curl and get a link back. Files expire on their own after 15 days.",
+      "about": "A REST API deployed on <span class=\"text-bold\">Cloudflare Workers</span> with <span class=\"text-bold\">R2</span> storage. Upload any kind of file with a simple <span class=\"text-bold\">curl</span> and get back a link to view or download it. Management endpoints are token-protected and files are <span class=\"text-bold\">deleted automatically</span> after 15 days.",
+      "status": "Open source",
+      "year": "2026",
+      "role": "Author",
+      "highlights": [
+        "Binary or multipart upload with a single command.",
+        "Metadata, listing and deletion protected by a Bearer token.",
+        "Files expire after 15 days with no manual cleanup."
+      ],
+      "flow": [],
+      "tags": ["Cloudflare Workers", "R2", "JavaScript", "REST"],
+      "img": "",
+      "web": "https://github.com/jorgeortega123/api-r2-cli",
+      "repo": "https://github.com/jorgeortega123/api-r2-cli"
+    },
+    {
+      "id": "pdf-catalog",
+      "kind": "tool",
+      "visual": "terminal",
+      "title": "PDF Catalog Generator",
+      "summary": "Python + FastAPI web app that builds A4 PDF catalogs from a products API.",
+      "about": "A web app in <span class=\"text-bold\">Python</span> and <span class=\"text-bold\">FastAPI</span> that generates <span class=\"text-bold\">A4 PDF catalogs</span> from a products API: cover, configurable grid pages (2×2, 3×2, 4×2) and back cover, with <span class=\"text-bold\">drag &amp; drop</span> reordering and a live preview. It was built to automate Jandrea's catalogs.",
+      "status": "Open source",
+      "year": "2026",
+      "role": "Author",
+      "highlights": [
+        "A4 catalogs with cover, configurable grid and back cover.",
+        "Products pulled straight from the catalog API.",
+        "Drag & drop reordering and live preview."
+      ],
+      "flow": [],
+      "tags": ["Python", "FastAPI", "wkhtmltopdf", "TypeScript"],
+      "img": "",
+      "web": "https://github.com/jorgeortega123/catalog-pdf-maker",
+      "repo": "https://github.com/jorgeortega123/catalog-pdf-maker"
+    },
+    {
+      "id": "wa-catalog",
+      "kind": "tool",
+      "visual": "terminal",
+      "title": "WhatsApp Catalog Uploader",
+      "summary": "Python + Selenium automation that bulk-uploads products to a WhatsApp Business catalog from a JSON file.",
+      "about": "An automation in <span class=\"text-bold\">Python</span> and <span class=\"text-bold\">Selenium</span> that bulk-uploads products to a <span class=\"text-bold\">WhatsApp Business catalog</span> from a JSON file with a defined structure. It turns hours of manual uploads into a single command.",
+      "status": "Open source",
+      "year": "2025",
+      "role": "Author",
+      "highlights": [
+        "Bulk product upload from a JSON file.",
+        "Automates the web interface with Selenium."
+      ],
+      "flow": [],
+      "tags": ["Python", "Selenium", "WhatsApp Business"],
+      "img": "",
+      "web": "https://github.com/jorgeortega123/whastapp-catalog-uploader",
+      "repo": "https://github.com/jorgeortega123/whastapp-catalog-uploader"
+    },
+    {
+      "id": "jet-match",
+      "kind": "early",
+      "visual": "image",
+      "title": "Jet Match",
+      "summary": "Track routines and loans by painting a square for every step forward.",
+      "about": "Track your <span class=\"text-bold\">routines</span> and <span class=\"text-bold\">bank loans</span> in a visual, motivating way. With this app you <span class=\"text-bold\">paint</span> a square for every interaction and watch your progress become tangible.",
+      "status": "High-school project",
+      "year": "",
+      "role": "Author",
+      "highlights": [],
+      "flow": [],
+      "tags": ["Next.js", "React", "TypeScript", "PostgreSQL"],
+      "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1686773569/Frame_2_ixg8vx.png",
+      "web": "https://jetmatch.pages.dev",
+      "repo": "https://github.com/jorgeortega123/JetMatch"
+    },
+    {
+      "id": "my-money",
+      "kind": "early",
+      "visual": "image",
+      "title": "My Money",
+      "summary": "A digital wallet to log fixed and variable expenses and analyze them over time.",
+      "about": "A digital wallet that manages a user's <span class=\"text-bold\">personal expenses</span> over a period of time. It keeps a history of every <span class=\"text-bold\">transaction</span>, with fixed and variable costs, so the data can be analyzed.",
+      "status": "High-school project",
+      "year": "",
+      "role": "Author",
+      "highlights": [],
+      "flow": [],
+      "tags": ["React", "TypeScript", "Express", "Tailwind CSS", "Telegram API", "Google API"],
+      "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1688088931/Frame_1_qdkriy.png",
+      "web": "https://mymoneyapp.pages.dev/app/myMoney",
+      "repo": "https://github.com/jorgeortega123/MyMoneyApp"
+    },
+    {
+      "id": "countdowns",
+      "kind": "early",
+      "visual": "image",
+      "title": "CountDowns",
+      "summary": "Countdowns for important dates, holidays and astronomical events.",
+      "about": "A website to create <span class=\"text-bold\">countdowns</span> for an <span class=\"text-bold\">important date</span> or to see how many days are left until something happens. It ships with preset countdowns such as <span class=\"text-bold\">astronomical events</span>, holidays and world events.",
+      "status": "High-school project",
+      "year": "",
+      "role": "Author",
+      "highlights": [],
+      "flow": [],
+      "tags": ["React", "Back4App", "Parse", "MongoDB"],
+      "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1674605659/Frame_4_xzpybs.png",
+      "web": "https://countdown-holidays.pages.dev/",
+      "repo": "https://github.com/jorgeortega123/countdown"
+    },
+    {
+      "id": "files-manager",
+      "kind": "early",
+      "visual": "image",
+      "title": "Files Manager",
+      "summary": "A Batch script that sorted my homework by subject when the pandemic started.",
+      "about": "A simple app written in <span class=\"text-bold\">Batch scripting</span> (Windows) that sorted documents (.docx, .pdf) into folders named after each school subject. I built it when the <span class=\"text-bold\">pandemic</span> started to keep up with <span class=\"text-bold\">online</span> classes.",
+      "status": "High-school project",
+      "year": "",
+      "role": "Author",
+      "highlights": [],
+      "flow": [],
+      "tags": ["Batch", "Python", "Windows"],
+      "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1670433485/Frame_2_2_jvxcat.png",
+      "web": "https://github.com/jorgeortega123/Files-manager",
+      "repo": "https://github.com/jorgeortega123/Files-manager"
+    }
+  ]
 }

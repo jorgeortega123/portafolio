@@ -3,26 +3,27 @@ import { useLocation, useParams } from "react-router";
 import ProjectDetailPage from "@/components/ProjectDetailPage";
 import NotFoundPage from "@/components/NotFoundPage";
 import { localeForPath } from "@/lib/i18n";
-import { alternatesFor, findItem } from "@/lib/portfolio";
-import { portfolioItemJsonLd, seoMeta } from "@/lib/seo";
+import { alternatesFor, findItem, itemPath, sectionItems } from "@/lib/portfolio";
+import { DEFAULT_OG_IMAGE, portfolioItemJsonLd, seoMeta } from "@/lib/seo";
 
 export const meta: MetaFunction = ({ params, location }) => {
   const locale = localeForPath(location.pathname);
   const proyecto = findItem("proyects", locale, params.slug ?? "");
   if (!proyecto) return [{ title: "404 | Jorge Ortega" }, { name: "robots", content: "noindex" }];
+  const description = proyecto.summary || proyecto.about;
   return seoMeta({
     title: `${proyecto.title} | Jorge Ortega`,
-    description: proyecto.about,
+    description,
     path: location.pathname,
     locale,
     alternates: alternatesFor("proyects", locale, params.slug!),
-    image: proyecto.img,
+    image: proyecto.img || undefined,
     imageAlt: proyecto.title,
     jsonLd: portfolioItemJsonLd({
       name: proyecto.title,
       description: proyecto.about,
       path: location.pathname,
-      image: proyecto.img,
+      image: proyecto.img || DEFAULT_OG_IMAGE,
       locale,
       tags: proyecto.tags,
     }),
@@ -32,16 +33,33 @@ export const meta: MetaFunction = ({ params, location }) => {
 export default function ProyectoPage() {
   const { slug = "" } = useParams();
   const { pathname } = useLocation();
-  const proyecto = findItem("proyects", localeForPath(pathname), slug);
+  const locale = localeForPath(pathname);
+  const proyecto = findItem("proyects", locale, slug);
   if (!proyecto) return <NotFoundPage />;
+
+  // "Siguiente": el próximo proyecto del mismo grupo (o del siguiente).
+  const all = sectionItems("proyects", locale);
+  const next = all[(all.indexOf(proyecto) + 1) % all.length];
+
   return (
     <ProjectDetailPage
+      key={proyecto.id}
+      kind={proyecto.kind}
+      id={proyecto.id}
       title={proyecto.title}
-      description={proyecto.about}
+      summary={proyecto.summary}
+      about={proyecto.about}
       tags={proyecto.tags}
       img={proyecto.img}
+      visual={proyecto.visual}
+      flow={proyecto.flow}
+      highlights={proyecto.highlights}
       web={proyecto.web}
       repo={proyecto.repo}
+      role={proyecto.role}
+      period={proyecto.year}
+      status={proyecto.status}
+      next={next && next !== proyecto ? { title: next.title, href: itemPath("proyects", locale, next.title) } : undefined}
     />
   );
 }

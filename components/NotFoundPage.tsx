@@ -1,27 +1,29 @@
 import Link from "@/components/compat/Link";
 import { useTranslations } from "use-intl";
+import { ArrowLeft, Container } from "@/components/site/ui";
 
 export default function NotFoundPage() {
   const t = useTranslations("notFound");
   return (
-    <section
-      className="flex min-h-[80vh] items-center justify-center bg-[#0f1117] px-6 text-white"
-      style={{
-        backgroundImage: "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)",
-        backgroundSize: "24px 24px",
-      }}
-    >
-      <div className="max-w-[560px] text-center">
-        <p className="text-sm font-medium uppercase tracking-[0.3em] text-emerald-400">404</p>
-        <h1 className="fondo-bold mt-4 text-4xl sm:text-5xl">{t("title")}</h1>
-        <p className="mt-4 text-gray-400">{t("description")}</p>
+    <section className="relative flex min-h-[90vh] items-center overflow-hidden bg-ink text-paper">
+      <p
+        aria-hidden
+        className="display pointer-events-none absolute -bottom-[6vw] right-[-2vw] select-none text-[42vw] leading-none text-paper/[0.04]"
+      >
+        404
+      </p>
+      <Container className="relative py-32">
+        <p className="eyebrow text-signal">404</p>
+        <h1 className="display mt-6 max-w-[14ch] text-[clamp(2.8rem,7vw,6rem)]">{t("title")}</h1>
+        <p className="mt-6 max-w-md text-lg text-paper/65">{t("description")}</p>
         <Link
           href="/"
-          className="mt-8 inline-flex rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-gray-950 hover:bg-emerald-400"
+          className="group mt-10 inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper"
         >
+          <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" />
           {t("back")}
         </Link>
-      </div>
+      </Container>
     </section>
   );
 }

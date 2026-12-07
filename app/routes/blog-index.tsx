@@ -43,14 +43,14 @@ export default function BlogIndex() {
   return (
     <BlogPage>
       <BlogHeader />
-      <section className="bg-white pb-24">
-        <div className="mx-auto max-w-[1200px] px-6 md:px-12">
-          <header className="max-w-3xl pt-14">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary-400">Blog</p>
-            <h1 className="mt-3 text-pretty text-[2.25rem] font-bold leading-tight tracking-tight text-gray-900 lg:text-[3rem]">
-              Automatización, IA y sistemas para empresas
+      <section className="pb-28">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+          <header className="max-w-3xl pt-16">
+            <p className="eyebrow text-signal-600">Blog</p>
+            <h1 className="display mt-5 text-balance text-[clamp(2.6rem,6vw,5rem)]">
+              Notas desde <em>producción</em>: IA, automatización y sistemas
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-gray-600">
+            <p className="mt-6 text-lg leading-relaxed text-ink/65">
               Lo que aprendo poniendo en producción agentes de IA, ERPNext, integraciones y servidores propios, contado
               con ejemplos reales de mis proyectos.
             </p>
@@ -63,7 +63,7 @@ export default function BlogIndex() {
               ))}
             </div>
           ) : (
-            <p className="mt-12 rounded-2xl border border-dashed border-gray-300 p-10 text-center text-gray-500">
+            <p className="mt-12 rounded-[1.2rem] border border-dashed border-ink/20 p-10 text-center text-ink/55">
               Pronto publicaré los primeros artículos.
             </p>
           )}

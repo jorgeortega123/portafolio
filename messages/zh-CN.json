@@ -1,324 +1,609 @@
 {
-    "home": {
-        "contact": "联系我",
-        "subInfo": "全栈开发工程师"
-    },
-    "disclaimers": {
-        "image-generator": {
-            "title": "已达到请求限制",
-            "description": "将会重置"
-        }
-    },
-    "about": {
-        "contact": "联系我",
-        "title": "关于我",
-        "greeting": "你好，我是",
-        "name": "Jorge Ortega",
-        "skills": "技能",
-        "text": "一名拥有超过3年经验的程序员，包括在公司担任开发工程师和网络服务销售员的工作经历。",
-        "secondaryText": "欢迎来到我的作品集！了解我开发的项目，并深入了解我的职业历程。",
-        "aptitudes": {
-            "title": "专业能力",
-            "subtitle": "描述我作为专业人士的品质",
-            "list": [
-                {
-                    "title": "问题解决能力",
-                    "description": "能够分析复杂问题并找到高效、优雅的解决方案。"
-                },
-                {
-                    "title": "持续学习",
-                    "description": "不断成长的心态，适应新技术和新方法。"
-                },
-                {
-                    "title": "注重细节",
-                    "description": "在代码、文档和遵循开发最佳实践方面精益求精。"
-                },
-                {
-                    "title": "团队合作",
-                    "description": "有效协作、清晰沟通，为工作环境做出积极贡献。"
-                }
-            ]
-        }
-    },
-    "nav": {
-        "contact": "联系我",
-        "home": "首页",
-        "about": "关于我",
-        "projects": "项目"
-    },
-    "projects": {
-        "title": "作品",
-        "subtitle": "为客户定制开发",
-        "description": "这些项目完全由我个人开发，是与请求我的服务的客户签约完成的",
-        "mobileFocus": ""
-    },
-    "jobs": {
-        "title": "精选作品",
-        "description": "以下是我参与的最杰出作品的精选。每个项目都体现了我对软件开发质量和创新的承诺。特别适配移动端界面，确保流畅、吸引人的用户体验。"
-    },
+  "meta": {
+    "homeTitle": "Jorge Ortega | AI 与自动化开发者",
+    "homeDescription": "厄瓜多尔基多的 AI 与自动化开发者：WhatsApp AI 智能体、对接 SRI 电子发票的 ERPNext、n8n 工作流，以及基于 Docker 的自托管基础设施。"
+  },
+  "nav": {
+    "home": "首页",
+    "work": "经历",
+    "projects": "项目",
+    "blog": "博客",
+    "contact": "联系",
+    "available": "正在寻找新职位",
+    "menu": "菜单",
+    "close": "关闭",
+    "skip": "跳到正文",
+    "language": "语言"
+  },
+  "hero": {
+    "eyebrow": "AI 与自动化开发者",
+    "place": "厄瓜多尔基多 · 可远程",
+    "titleStart": "我打造真实团队",
+    "titleEm": "每天都在使用",
+    "titleEnd": "的 AI 智能体与自动化系统。",
+    "typedLabel": "专长",
     "services": [
-        "自动化系统开发",
-        "自动化工作流管理",
-        "SQL 和 NoSQL 数据库的设计与创建",
-        "系统与 API 集成",
-        "云端应用的部署与管理",
-        "与不同 AI 模型的集成",
-        "与虚拟机平台的集成",
-        "通过 REST API 连接不同编程语言",
-        "现有应用的优化与维护"
+      "在 WhatsApp 上服务客户的 AI 智能体",
+      "对接厄瓜多尔 SRI 电子发票的 ERPNext",
+      "基于 n8n、Webhook 和 REST API 的自动化",
+      "使用 Docker、Dokploy 和 Traefik 的自托管服务器",
+      "把 AI 连接到真实数据的 MCP 服务器",
+      "让互不相通的系统彼此对接"
     ],
-    "personalProjects": {
-        "title": "个人项目",
-        "subtitle": "通过这些项目更多了解我",
-        "description": "这些项目是我大约16-18岁时开发的，帮助我构建了每个解决方案背后应有的逻辑，它们是我在高中时期开发的项目",
-        "visit": "访问",
-        "code": "代码",
-        "seeMore": "查看更多",
-        "close": "关闭"
+    "ctaCase": "查看重点案例",
+    "ctaProjects": "项目",
+    "copy": "复制邮箱",
+    "copied": "邮箱已复制",
+    "bg": {
+      "label": "AI 生成的背景",
+      "current": "提示词",
+      "defaultPrompt": "一只生气的猫盯着比萨斜塔",
+      "try": "描述一个场景，AI 会重新绘制这张背景。",
+      "placeholder": "科托帕希火山上空的北极光……",
+      "button": "生成",
+      "generating": "生成中……",
+      "engine": "Cloudflare Workers AI 上的 FLUX.2",
+      "reset": "还原",
+      "error": "图片生成失败，请重试。",
+      "suggestions": [
+        "夜空中北极光下的雪山",
+        "从 El Panecillo 俯瞰的基多夜景，电影感",
+        "一架小飞机在星空中用烟雾写下 'hello world'"
+      ]
     },
-    "contact": {
-        "title": "让我们聊聊",
-        "subtitle": "以下是联系我的不同方式：",
-        "location": "厄瓜多尔，皮钦查省，基多市。",
-        "form": {
-            "name": {
-                "label": "姓名",
-                "placeholder": "示例姓名",
-                "required": "姓名为必填项",
-                "invalid": "请输入有效姓名"
-            },
-            "email": {
-                "label": "邮箱",
-                "placeholder": "example123@email.com",
-                "required": "邮箱为必填项",
-                "invalid": "邮箱格式无效"
-            },
-            "message": {
-                "label": "留言",
-                "placeholder": "你好，我想了解更多信息。",
-                "required": "留言为必填项",
-                "tooShort": "请详细描述您的留言"
-            },
-            "submit": "发送",
-            "success": {
-                "title": "消息发送成功",
-                "description": "您将尽快收到回复"
-            }
-        }
-    },
-    "experience": {
-        "title": "我的经历",
-        "eyebrow": "工作经历",
-        "subtitle": "Vestibulum diam nunc",
-        "trabajos": [
-            {
-                "name": "Mendieta Holding",
-                "date": "2026年4月 - 至今",
-                "role": "信息技术管理",
-                "info": "全面管理技术基础设施：Linux VPS 服务器管理、域名配置、DNS 和 SSL 证书。使用 Docker、CI/CD 流水线和自动化备份部署与维护 Web 服务。使用 React、Next.js、Node.js 开发内部运营的 Web 应用。负责 Microsoft 365 管理、企业网络、技术支持及信息安全策略。"
-            },
-            {
-                "name": "Megamobilier Ecuador",
-                "date": "2026年2月 - 2026年4月",
-                "role": "系统总监",
-                "info": "设计并管理系统架构：VPS 服务器配置、域名配置、云服务及生产基础设施部署。使用 React、Next.js、TypeScript、Node.js 进行全栈开发，构建电商平台与内部管理工具（库存、ERP）。负责技术团队领导、代码标准制定、架构评审及敏捷方法，实现产品持续交付。"
-            },
-            {
-                "name": "Supermercados D'Ley",
-                "date": "2025年8月 - 2025年11月",
-                "role": "UI/UX 开发者 - 数字营销",
-                "info": "为超市应用创建设计，包括原型、线框图，以及在不影响用户体验的情况下进行产品布局。同时负责社交媒体内容的制作。"
-            },
-            {
-                "name": "Jandrea.art",
-                "role": "前端开发者",
-                "date": "2025年1月 - 2025年8月（4个月）",
-                "info": "数字化产品目录，支持编辑、上传和删除产品。此外，为了方便开具销售凭证，设计了计费系统，并实现了在发票上打印优惠券二维码的逻辑。"
-            },
-            {
-                "name": "Licorería Spondylus",
-                "role": "全栈开发者 - 平面设计",
-                "date": "2025年1月 - 2025年8月（4个月）",
-                "info": "数字化产品目录，支持编辑、上传和删除产品。同时设计了便捷的计费系统，并实现了在发票上打印可通过二维码扫描的优惠券代码。"
-            },
-            {
-                "name": "Llampukaq Technology",
-                "role": "前端开发者",
-                "date": "2021年7月 - 2023年2月（1年8个月）",
-                "info": "通过结构化设计模型提升用户界面。使用 TypeScript 建模并创建可复用组件，建立组件间通信，遵循指数级可扩展结构。"
-            }
-        ]
-    },
-    "nombre": "Jorge Ortega",
-    "email": "contacto@jorge.it.com",
-    "telefono": "096 271 6235",
-    "social": {
-        "github": "https://github.com/jorgeortega123",
-        "linkedin": "https://www.linkedin.com/in/jorge-ortega-quito/"
-    },
-    "cards": {
-        "title": "我的专业知识",
-        "title_split": "在不同领域",
-        "subtitle": "我参与的项目涵盖了开发定制页面所必需的这三个领域。",
-        "frontend": {
-            "title": "前端",
-            "description": "能够开发适应任何页面环境的可读界面"
-        },
-        "backend": {
-            "title": "后端",
-            "description": "创建遵循简洁代码最佳实践的可扩展基础架构"
-        },
-        "services": {
-            "title": "服务/平台",
-            "description": "能够以最佳方式处理服务和API集成平台"
-        }
-    },
-    "trabajos": [
-        {
-            "title": "Spondylus酒类专卖店",
-            "sub": "酒类销售电商平台",
-            "update": "更新：MONGO REALM已停用，此外酒类专卖店已关闭，项目因无法从BaaS迁移而被放弃",
-            "description": "允许购买饮品的网页应用程序。该项目包括将实体店适配为在线商店，管理库存、价格、折扣等所有相应参数。还包括与饮品配送消息服务的API集成。",
-            "tags": [
-                "React",
-                "NextJs",
-                "TypeScript",
-                "MongoDb",
-                "MongoREALM",
-                "MongoAtlas",
-                "Tailwindcss",
-                "Realm",
-                "Cloudflare",
-                "PedidoYaEnvios-Api"
-            ],
-            "link": "https://spondylus.pages.dev/",
-            "img": "https://www.jorge.it.com/assets/cases/casoLicoreria.jpg"
-        },
-        {
-            "title": "Jandrea",
-            "sub": "激光切割、3D打印和其他定制物品的服务销售电商",
-            "description": "专注于交互式目录的网页应用。我仍在提供某些视觉改进和界面优化。除了网页，我还进行社交媒体营销来推动在线销售",
-            "tags": [
-                "React",
-                "NextJs",
-                "TypeScript",
-                "MongoDb",
-                "MongoAtlas",
-                "Realm",
-                "Cloudflare",
-                "Firebase"
-            ],
-            "link": "https://www.jandrea.art/",
-            "img": "https://www.jorge.it.com/assets/cases/casoJandrea.jpg"
-        }
+    "scroll": "向下滚动"
+  },
+  "disclaimers": {
+    "image-generator": {
+      "title": "已达到请求上限",
+      "description": "今天重置时间：",
+      "tomorrow": "明天重置时间：",
+      "later": "重置日期：",
+      "at": "",
+      "default": "请稍后再试。"
+    }
+  },
+  "impact": {
+    "label": "生产环境",
+    "title": "我搭建并运维的系统数据",
+    "items": [
+      { "value": 450, "prefix": "~", "suffix": "", "label": "每月由 AI 智能体在 WhatsApp 上处理的对话", "source": "Holding Mendieta · 2026" },
+      { "value": 250, "prefix": "~", "suffix": "", "label": "每月从 ERPNext 经 SRI 授权的电子发票", "source": "Holding Mendieta · 2026" },
+      { "value": 8, "prefix": "", "suffix": "", "label": "名销售在同一个共享 WhatsApp 收件箱中工作", "source": "Holding Mendieta · 2026" },
+      { "value": 4, "prefix": "", "suffix": "+", "label": "年构建真实团队在用的软件", "source": "自 2021 年起" }
+    ]
+  },
+  "about": {
+    "label": "简介",
+    "statement": [
+      { "t": "我是 Jorge Ortega，基多的软件开发者。我设计、构建并运维让 AI " },
+      { "em": "真正干活" },
+      { "t": "的系统：服务客户、记录销售、开具发票。" }
     ],
-    "proyects": [
-          {
-            "img": "https://placehold.co/1200x800/0f172a/34d399?text=SRI+Facturacion+API",
-            "title": "SRI Facturación API",
-            "about": "用于向<span class=\"text-bold\">厄瓜多尔SRI</span>授权电子票据的<span class=\"text-bold\">开源</span>REST API：按官方架构生成<span class=\"text-bold\">XML</span>，使用<span class=\"text-bold\">XAdES</span>数字签名（.p12）签署，并发送至SRI的<span class=\"text-bold\">SOAP Web服务</span>（<span class=\"text-bold\">测试与生产</span>环境）。可通过<span class=\"text-bold\">Docker Compose</span>开箱部署，附带示例payload及<span class=\"text-bold\">Cloudflare R2</span>存储。",
-            "tags": ["TypeScript","NodeJs","Docker","Express"],
-            "web": "https://github.com/jorgeortega123/sri-facturacion-api",
-            "repo": "https://github.com/jorgeortega123/sri-facturacion-api",
-            "onGroup": false
-          },
-        {
-            "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1686773569/Frame_2_ixg8vx.png",
-            "title": "Jet Match",
-            "about": "以视觉化和激励的方式记录您的<span class=\"text-bold\">日常习惯</span>和<span class=\"text-bold\">银行贷款</span>。通过这个应用程序，您可以为每次互动<span class=\"text-bold\">绘制</span>一幅画，从而以有形的方式看到您的进步和成就。",
-            "tags": [
-                "NextJs",
-                "React",
-                "TypeScript",
-                "PostgreeSQL"
-            ],
-            "web": "https://jetmatch.pages.dev",
-            "repo": "https://github.com/jorgeortega123/JetMatch",
-            "onGroup": false
-        },
-        {
-            "title": "My Money",
-            "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1688088931/Frame_1_qdkriy.png",
-            "about": "一个数字钱包，允许在特定时间内管理用户的<span class=\"text-bold\">个人支出</span>。通过固定和可变的成本和费用在历史记录中存储用户的所有<span class=\"text-bold\">交易</span>，从而可以对获得的信息进行<span class=\"text-bold\">数据科学</span>分析。",
-            "tags": [
-                "React",
-                "Typescript",
-                "Express",
-                "TailwindCss",
-                "TelegramApi",
-                "GoogleApi"
-            ],
-            "web": "https://mymoneyapp.pages.dev/app/myMoney",
-            "repo": "https://github.com/jorgeortega123/MyMoneyApp",
-            "onGroup": false
-        },
-        {
-            "title": "CountDowns",
-            "about": "允许创建<span class=\"text-bold\">倒计时</span>的网站，无论是为了记住某个<span class=\"text-bold\">重要日期</span>还是为了记录距离特定日期发生还有多少天。它有预定义的倒计时，如<span class=\"text-bold\">天文事件</span>、节假日和<span class=\"text-bold\">世界事件</span>。",
-            "tags": [
-                "react",
-                "BackApp",
-                "Parse",
-                "MongoDb"
-            ],
-            "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1674605659/Frame_4_xzpybs.png",
-            "web": "https://countdown-holidays.pages.dev/",
-            "repo": "https://github.com/jorgeortega123/countdown",
-            "onGroup": false
-        },
-        {
-            "title": "Files Manager",
-            "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1670433485/Frame_2_2_jvxcat.png",
-            "about": "使用<span class=\"text-bold\">批处理脚本</span>（Windows）创建的简单应用程序，可以管理以学校科目命名的文件夹中的文档（.docx、.pdf）。在<span class=\"text-bold\">疫情</span>初期，我开发了这个应用程序，以便更轻松地适应学校的新<span class=\"text-bold\">在线模式</span>。",
-            "tags": [
-                "Batch",
-                "Python",
-                "Windows"
-            ],
-            "web": "https://github.com/jorgeortega123/Files-manager",
-            "repo": "https://github.com/jorgeortega123/Files-manager",
-            "onGroup": false
-        }
+    "body": [
+      "2026 年我担任 Holding Mendieta 的系统总监：上线了对接 SRI 电子发票的 ERPNext，把连接 WhatsApp 与 CRM 的 AI 智能体投入生产，并在自有服务器上管理基础设施。",
+      "自 2021 年起，我是 Llampukaq 的联合创始人，为中小企业定制软件，并打造 Velozchat、Commently 等自有产品。我能端到端交付：从智能体和提示词，到 Webhook、数据库、服务器和界面。"
     ],
-    "footer": {
-        "social": "社交媒体",
-        "description": "基多全栈开发工程师",
-        "email": "邮箱",
-        "phone": "电话",
-        "whatsapp": "微信",
-        "whatsappMessage": "你好，我来自您的作品集...",
-        "copyright": "制作者",
-        "blog": "博客：自动化与人工智能文章"
-    },
-    "projectDetail": {
-        "back": "返回首页",
-        "backToProjects": "返回项目列表",
-        "about": "关于此项目",
-        "technologies": "使用的技术",
-        "visit": "访问网站",
-        "code": "源代码"
-    },
-    "aiSegments": {
-        "image-generator": {
-            "question": "如果……我们更换背景呢？",
-            "primaryButton": "生成图像",
-            "title": "使用 AI 更换壁纸",
-            "label": "描述你想生成的背景",
-            "enterKeyDisclaimer": "按 Enter 生成，或按 Escape 取消",
-            "cancelButton": "取消",
-            "enterButton": "生成新背景",
-            "defaultInputs": [
-                "在星空夜晚，一架小飞机喷出凝结气体写成的“你好，世界”，手写书法风格",
-                "夜空中有极光的雪山",
-                "将《星球大战》标志重新设计成城市墙面的涂鸦",
-                "一只愤怒的猫看着比萨斜塔"
-            ],
-            "generating": "Generating..."
-        }
-    },
+    "facts": [
+      { "k": "职位", "v": "AI 与自动化开发者" },
+      { "k": "所在地", "v": "厄瓜多尔基多 · UTC−5" },
+      { "k": "工作方式", "v": "远程或现场" },
+      { "k": "语言", "v": "西班牙语（母语）· 英语 B1（备考 B2）" },
+      { "k": "学历", "v": "ISMAC 软件开发（在读）" },
+      { "k": "状态", "v": "正在寻找新职位" }
+    ],
+    "capLabel": "我做什么",
+    "capTitle": "六个领域，一个目标：在生产环境中稳定运行。",
+    "capabilities": [
+      {
+        "title": "AI 智能体",
+        "text": "基于 LangGraph 和 FastAPI 的智能体，在 WhatsApp 上对话、查询 ERP，并在无需手动录入的情况下记录线索。",
+        "tools": ["LangGraph", "LangChain", "FastAPI", "MCP", "OpenRouter"]
+      },
+      {
+        "title": "自动化",
+        "text": "用 n8n、Webhook 和 REST API 处理报价、销售订单、库存、营销和会计流程。",
+        "tools": ["n8n", "Webhooks", "REST API", "WhatsApp Business API", "Chatwoot"]
+      },
+      {
+        "title": "ERP 与电子发票",
+        "text": "用于会计、销售和库存的 ERPNext，对接厄瓜多尔 SRI 电子发票与 XAdES-BES 签名。",
+        "tools": ["ERPNext", "Frappe", "Frappe CRM", "SRI"]
+      },
+      {
+        "title": "后端与 API",
+        "text": "Python 和 TypeScript 服务、SQL 与 NoSQL 数据库、ORM 以及消息队列。",
+        "tools": ["Python", "TypeScript", "Hono", "Laravel", "Prisma", "Drizzle"]
+      },
+      {
+        "title": "基础设施",
+        "text": "使用 Docker、Dokploy 和 Traefik（SSL）的自有 Linux 服务器、DNS 以及 Cloudflare 部署。",
+        "tools": ["Linux", "Docker", "Dokploy", "Traefik", "Cloudflare", "SSH"]
+      },
+      {
+        "title": "产品与前端",
+        "text": "用 React 和 TypeScript 构建界面，必要时用 Figma 做 UX 设计。",
+        "tools": ["React", "TypeScript", "Tailwind CSS", "React Router", "Figma"]
+      }
+    ]
+  },
+  "stack": {
+    "label": "生产环境技术栈"
+  },
+  "case": {
+    "label": "重点案例",
+    "company": "Holding Mendieta",
+    "formerly": "原 Megamobilier",
+    "role": "系统总监",
+    "period": "2026 年 2 月 — 11 月",
+    "titleStart": "从零散的聊天和手写发票，到",
+    "titleEm": "一个能自己运转的系统",
+    "titleEnd": "。",
+    "context": "目标：每一段 WhatsApp 对话、每一笔销售和每一张发票都进入同一个系统，不再重复录入，并完整对接 SRI 电子发票。",
+    "builtLabel": "我构建了什么",
+    "built": [
+      "用于会计、销售、库存和开票的 ERPNext，对接 SRI 电子发票：已授权的 XML，以及由自研 TypeScript 打印服务器生成的 RIDE PDF。",
+      "基于 LangGraph 和 FastAPI、连接 WhatsApp 与 ERPNext 的 AI 智能体，负责接待对话并把线索记录到 CRM。",
+      "销售团队共享的 WhatsApp 收件箱，配有聊天机器人和线索自动分配。",
+      "用 n8n、Webhook 和 REST API 自动化报价、销售订单、库存、营销、会计和物流流程。",
+      "基础设施：使用 Docker、Dokploy 和 Traefik（SSL）的 Linux VPS。"
+    ],
+    "resultLabel": "成果",
+    "results": [
+      { "v": "~450", "l": "每月由 AI 处理的对话" },
+      { "v": "~250", "l": "每月电子发票" },
+      { "v": "8", "l": "名销售共用一个收件箱" }
+    ],
+    "flowLabel": "数据如何流转",
+    "flow": [
+      { "n": "WhatsApp", "d": "客户给公司号码发消息" },
+      { "n": "AI 智能体", "d": "LangGraph + FastAPI 理解、回复并筛选" },
+      { "n": "共享收件箱", "d": "自动分配给合适的销售" },
+      { "n": "ERPNext", "d": "CRM、报价、销售订单与库存" },
+      { "n": "n8n", "d": "系统之间的 Webhook 与工作流" },
+      { "n": "SRI", "d": "签名并授权的 XML，RIDE PDF" }
+    ],
+    "stackLabel": "技术栈",
+    "stack": ["ERPNext", "Frappe", "LangGraph", "FastAPI", "Python", "TypeScript", "n8n", "WhatsApp Business API", "Docker", "Dokploy", "Traefik"],
+    "cta": "查看 AI 智能体详情"
+  },
+  "experience": {
+    "label": "经历",
+    "titleStart": "我在哪里",
+    "titleEm": "构建",
+    "titleEnd": "过。",
+    "now": "至今",
+    "items": [
+      {
+        "period": "2026.02 — 2026.11",
+        "role": "系统总监（Head of Systems）",
+        "company": "Holding Mendieta",
+        "note": "原 Megamobilier",
+        "text": "对接 SRI 电子发票的 ERPNext（每月约 250 张发票）、WhatsApp 上的 AI 智能体（每月约 450 段对话）、8 名销售共用的收件箱、n8n 自动化以及 VPS 基础设施。",
+        "tags": ["ERPNext", "LangGraph", "FastAPI", "n8n", "Docker", "Traefik"]
+      },
+      {
+        "period": "2021.07 — 至今",
+        "role": "联合创始人",
+        "company": "Llampukaq SAS",
+        "note": "",
+        "text": "为中小企业定制软件，并打造自有 SaaS 产品：Velozchat（WhatsApp 与 Instagram 客服）、Bookings（预约）和 Commently（Instagram 自动私信）。前端使用 React 和 TypeScript；官网与管理后台基于 React 19 和 Tailwind，部署在 Cloudflare Pages。",
+        "tags": ["React", "TypeScript", "Tailwind CSS", "Cloudflare"]
+      },
+      {
+        "period": "2025.08 — 2025.11",
+        "role": "UX 设计师与数字营销",
+        "company": "Supermercados D'Ley",
+        "note": "",
+        "text": "在 Figma 中完成超市 App 的 UX 设计：线框图、高保真稿和商品目录结构。",
+        "tags": ["Figma", "UX"]
+      },
+      {
+        "period": "2025.01 — 2025.08",
+        "role": "全栈开发者",
+        "company": "Jandrea",
+        "note": "",
+        "text": "具备完整增删改查的网页目录管理系统，以及开票模块：销售凭证和带二维码的打印优惠券。",
+        "tags": ["React", "TypeScript", "Hono", "Cloudflare"]
+      },
+      {
+        "period": "2024.03 — 2024.07",
+        "role": "电商开发者",
+        "company": "Licorería Spondylus",
+        "note": "",
+        "text": "前后端完整的在线商店，负责订单管理，通过 PedidosYa API 配送，并支持 PayPhone 和 PayPal 支付。",
+        "tags": ["Next.js", "TypeScript", "MongoDB"]
+      }
+    ],
+    "eduLabel": "教育",
+    "education": [
+      { "period": "2025 — 在读", "title": "软件开发", "place": "ISMAC 大学学院 · 线上" },
+      { "period": "2022 — 2024", "title": "计算机（3 个学期）", "place": "厄瓜多尔中央大学" }
+    ]
+  },
+  "projects": {
+    "label": "项目",
+    "titleStart": "我设计、构建并",
+    "titleEm": "上线到生产环境",
+    "titleEnd": "的东西。",
+    "intro": "开源项目、自有产品，以及源于真实问题（我的或客户的）的工具。",
+    "featuredLabel": "精选",
+    "productsLabel": "Llampukaq 产品",
+    "toolsLabel": "开源工具",
+    "clientsLabel": "客户项目",
+    "earlyLabel": "早期项目",
+    "earlyText": "16 到 18 岁读高中时完成。在那里我学会了把开始的事情做完。",
+    "details": "查看详情",
+    "code": "代码",
+    "live": "访问网站",
+    "private": "私有"
+  },
+  "blog": {
+    "label": "博客",
+    "titleStart": "来自",
+    "titleEm": "生产环境",
+    "titleEnd": "的笔记。",
+    "intro": "我写自己上线的东西：AI 智能体、电子发票、自动化和基础设施。真实案例，没有废话。",
+    "all": "全部文章",
+    "minutes": "分钟阅读",
+    "soon": "撰写中",
+    "langNote": "文章以西班牙语撰写。",
+    "upcoming": [
+      { "category": "人工智能", "title": "WhatsApp AI 智能体：在真实企业中如何运作" },
+      { "category": "ERP 与电子发票", "title": "SRI 电子凭证如何签名与授权（XAdES-BES 分步详解）" },
+      { "category": "基础设施", "title": "用 Docker、Dokploy 和 Traefik 搭建自己的服务器" }
+    ]
+  },
+  "contact": {
+    "label": "联系",
+    "titleStart": "一起",
+    "titleEm": "做点什么",
+    "titleEnd": "吧？",
+    "text": "我正在寻找软件开发职位——远程或在基多——希望 AI 与自动化能带来真实的业务指标提升。可以直接发邮件，或在这里留言。",
+    "emailLabel": "邮箱",
+    "copy": "复制",
+    "copied": "已复制",
+    "location": "厄瓜多尔基多",
+    "localTime": "当地时间",
+    "elsewhere": "其他平台",
+    "formTitle": "给我留言",
+    "form": {
+      "name": {
+        "label": "姓名",
+        "placeholder": "你的名字",
+        "required": "请填写姓名",
+        "invalid": "请输入有效的姓名（仅限字母）"
+      },
+      "email": {
+        "label": "邮箱",
+        "placeholder": "you@company.com",
+        "required": "请填写邮箱",
+        "invalid": "邮箱格式无效"
+      },
+      "message": {
+        "label": "留言",
+        "placeholder": "介绍一下职位或项目。",
+        "required": "请填写留言",
+        "tooShort": "请多写一点"
+      },
+      "submit": "发送",
+      "sending": "发送中……",
+      "success": {
+        "title": "感谢你的留言！",
+        "description": "我会尽快回复你。"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "厄瓜多尔基多的 AI 与自动化开发者。",
+    "built": "由我本人设计和构建，使用 React Router、Cloudflare Workers 和一点 AI。",
+    "source": "源代码",
+    "backToTop": "回到顶部",
+    "rights": "保留所有权利。"
+  },
+  "projectDetail": {
+    "back": "返回首页",
+    "backToProjects": "全部项目",
+    "overview": "项目介绍",
+    "highlights": "要点",
+    "stack": "技术",
+    "architecture": "架构",
+    "visit": "访问网站",
+    "code": "源代码",
+    "role": "角色",
+    "period": "时间",
+    "status": "状态",
+    "note": "备注",
+    "next": "下一个",
+    "ctaTitle": "想做类似的东西？",
+    "ctaText": "给我发邮件，我会讲讲我是怎么做的，以及今天会改进什么。",
+    "kinds": {
+      "featured": "精选项目",
+      "product": "产品",
+      "tool": "开源工具",
+      "early": "早期项目",
+      "client": "客户项目"
+    }
+  },
   "notFound": {
     "title": "页面未找到",
-    "description": "您要查找的页面不存在或已被移动。",
+    "description": "您访问的页面不存在或已被移动。",
     "back": "返回首页"
-  }
+  },
+  "trabajos": [
+    {
+      "id": "spondylus",
+      "title": "Spondylus酒类专卖店",
+      "role": "电商开发者",
+      "period": "2024.03 — 2024.07",
+      "sub": "酒类电商平台",
+      "update": "更新：MongoDB Realm 已停止服务，酒类专卖店也已关门；由于迁移 BaaS 不可行，项目已归档。",
+      "description": "前后端完整的在线商店，负责订单管理：把实体店搬到线上，包含库存、价格和折扣管理。集成 PedidosYa API 进行配送，并支持 PayPhone 和 PayPal 支付。",
+      "highlights": [
+        "订单、库存、价格和折扣管理。",
+        "通过 PedidosYa API 送货上门。",
+        "支持 PayPhone 和 PayPal 在线支付。"
+      ],
+      "tags": ["React", "Next.js", "TypeScript", "MongoDB", "Realm", "Tailwind CSS", "Cloudflare"],
+      "link": "https://spondylus.pages.dev/",
+      "img": "https://www.jorge.it.com/assets/cases/casoLicoreria.jpg"
+    },
+    {
+      "id": "jandrea",
+      "title": "Jandrea",
+      "role": "全栈开发者",
+      "period": "2025.01 — 2025.08",
+      "sub": "激光切割、3D 打印与定制商品电商",
+      "description": "具备完整商品增删改查的网页目录管理系统，以及开票模块：销售凭证和带二维码的打印优惠券。除网站外，我还协助社交媒体营销，以提升线上销量。",
+      "highlights": [
+        "可交互的商品目录，支持完整增删改查。",
+        "带销售凭证的开票模块。",
+        "发票上可扫描的二维码优惠券。"
+      ],
+      "tags": ["React", "Next.js", "TypeScript", "Hono", "SQLite", "Cloudflare", "Firebase"],
+      "link": "https://www.jandrea.art/",
+      "img": "https://www.jorge.it.com/assets/cases/casoJandrea.jpg"
+    }
+  ],
+  "proyects": [
+    {
+      "id": "whatsapp-agent",
+      "kind": "featured",
+      "visual": "pipeline",
+      "title": "WhatsApp AI Agent",
+      "summary": "基于 LangGraph 和 FastAPI 的智能体，每月处理约 450 段对话，并把每条线索记录到 ERPNext CRM。",
+      "about": "基于 <span class=\"text-bold\">LangGraph</span> 和 <span class=\"text-bold\">FastAPI</span> 构建的 AI 智能体，连接 <span class=\"text-bold\">WhatsApp</span> 与 <span class=\"text-bold\">ERPNext</span>。每月处理约 <span class=\"text-bold\">450 段对话</span>，并在无需手动录入的情况下把每条线索记录到 CRM，让销售团队专注于成交。这是一个运行在生产环境中的私有项目，是我在 Holding Mendieta 担任系统总监期间完成的。",
+      "status": "生产环境 · 私有",
+      "year": "2026",
+      "role": "设计、开发与运维",
+      "highlights": [
+        "智能体每月处理约 450 段对话。",
+        "线索自动记录到 ERPNext CRM，无需手动录入。",
+        "与销售团队（8 人）的共享收件箱和线索自动分配集成。",
+        "部署在使用 Docker、Dokploy 和 Traefik 的自托管基础设施上。"
+      ],
+      "flow": ["WhatsApp", "FastAPI", "LangGraph", "ERPNext CRM"],
+      "tags": ["LangGraph", "FastAPI", "Python", "WhatsApp Business API", "ERPNext", "Docker"],
+      "img": "",
+      "web": "",
+      "repo": ""
+    },
+    {
+      "id": "sri-api",
+      "kind": "featured",
+      "visual": "xml",
+      "title": "SRI Facturación API",
+      "summary": "开源 REST API：生成电子凭证、进行 XAdES-BES 签名，并提交厄瓜多尔税务局（SRI）授权。",
+      "about": "基于 <span class=\"text-bold\">Hono</span> 和 <span class=\"text-bold\">TypeScript</span> 的<span class=\"text-bold\">开源</span> REST API，用于<span class=\"text-bold\">厄瓜多尔 SRI</span> 电子发票。它接收 JSON，按官方规范生成 <span class=\"text-bold\">XML</span>，使用 .p12 证书进行 <span class=\"text-bold\">XAdES-BES</span> 签名，再在测试或生产环境中通过 SRI Web 服务完成验证和授权。还可以查询和下载已授权的凭证，并通过 <span class=\"text-bold\">Docker Compose</span> 部署。",
+      "status": "开源",
+      "year": "2026",
+      "role": "作者",
+      "highlights": [
+        "六种凭证：发票、采购结算单、贷项与借项通知单、运单和预扣凭证。",
+        "使用 .p12 数字证书进行 XAdES-BES 签名。",
+        "完整流程：JSON → XML → 签名 → 验证 → 授权。",
+        "支持测试与生产环境，可直接用 Docker Compose 部署。"
+      ],
+      "flow": ["JSON", "XML", "XAdES-BES 签名", "验证", "SRI 授权"],
+      "tags": ["TypeScript", "Hono", "Node.js", "XAdES-BES", "SOAP", "Docker"],
+      "img": "",
+      "web": "https://github.com/jorgeortega123/api-sri",
+      "repo": "https://github.com/jorgeortega123/api-sri"
+    },
+    {
+      "id": "portfolio",
+      "kind": "featured",
+      "visual": "mcp",
+      "title": "jorge.it.com",
+      "summary": "就是这个网站：静态部署在 Cloudflare，背景由 AI 绘制，带聊天机器人，还有一个让 Claude 撰写博客的 MCP 服务器。",
+      "about": "你正在浏览的作品集本身也是一个项目。前端使用 <span class=\"text-bold\">React Router 7</span>，以 3 种语言<span class=\"text-bold\">预渲染</span>并部署到 Cloudflare。后端是一个使用 <span class=\"text-bold\">Hono</span>、<span class=\"text-bold\">D1</span> 和 <span class=\"text-bold\">R2</span> 的 <span class=\"text-bold\">Cloudflare Worker</span>：用 <span class=\"text-bold\">Workers AI 上的 FLUX</span> 生成首页背景，通过 <span class=\"text-bold\">OpenRouter</span> 回答聊天，并提供一个<span class=\"text-bold\">带 OAuth 的 MCP 服务器</span>，让 Claude 在 claude.ai 中撰写博客草稿。每篇草稿都会经过校验器检查；发布时，部署钩子会自动重新构建网站。",
+      "status": "生产环境 · 开源",
+      "year": "2026",
+      "role": "设计与开发",
+      "highlights": [
+        "首页背景根据提示词由 AI 生成（Workers AI 上的 FLUX，带调用限制）。",
+        "能识别意图并操作页面的聊天机器人：跳转到某个板块或更换背景。",
+        "带 OAuth 和 10 个工具的 MCP 服务器：Claude 读取写作指南、检索真实照片并保存草稿。",
+        "质量校验器与部署钩子发布：博客自动重建。",
+        "技术 SEO：hreflang、JSON-LD、站点地图和 llms.txt。"
+      ],
+      "flow": ["claude.ai", "MCP + OAuth", "Worker · Hono", "D1 · R2", "部署钩子", "静态网站"],
+      "tags": ["React Router 7", "TypeScript", "Hono", "Cloudflare Workers", "D1", "R2", "Workers AI", "MCP", "OAuth"],
+      "img": "",
+      "web": "https://www.jorge.it.com",
+      "repo": "https://github.com/jorgeortega123/portafolio"
+    },
+    {
+      "id": "velozchat",
+      "kind": "product",
+      "visual": "image",
+      "title": "Velozchat",
+      "summary": "把 WhatsApp、Instagram、Messenger、TikTok 和邮件汇集到一个收件箱。机器人能理解文字、语音、图片和文档，并把每段对话分配给合适的销售。",
+      "about": "这是我联合创立的 <span class=\"text-bold\">Llampukaq</span> 的产品。它把 <span class=\"text-bold\">WhatsApp、Instagram、Messenger、TikTok 和邮件</span>汇集到一个收件箱；AI 机器人能理解<span class=\"text-bold\">文字、语音、图片和文档</span>，并把每位客户转给合适的销售。",
+      "status": "产品 · Llampukaq",
+      "year": "",
+      "role": "联合创始人",
+      "highlights": [
+        "全渠道收件箱：WhatsApp、Instagram、Messenger、TikTok 和邮件。",
+        "能理解文字、语音、图片和文档的 AI 机器人。",
+        "每段对话自动分配给合适的销售。"
+      ],
+      "flow": [],
+      "tags": ["AI", "WhatsApp", "Instagram", "React", "TypeScript"],
+      "img": "https://llampukaq.com/og/productos-velozchat.png",
+      "web": "https://llampukaq.com/productos/velozchat",
+      "repo": ""
+    },
+    {
+      "id": "commently",
+      "kind": "product",
+      "visual": "image",
+      "title": "Commently",
+      "summary": "有人在 Instagram 帖子或 Reels 下评论关键词时，立即给他发私信。",
+      "about": "<span class=\"text-bold\">Llampukaq</span> 的产品：当有人在 <span class=\"text-bold\">Instagram</span> 帖子或 Reels 下评论<span class=\"text-bold\">关键词</span>时，会立即收到一条附带链接或所需信息的<span class=\"text-bold\">私信</span>，基于 Meta 官方 API。",
+      "status": "产品 · Llampukaq",
+      "year": "",
+      "role": "联合创始人",
+      "highlights": [
+        "根据评论关键词自动回复私信。",
+        "适用于帖子和 Reels。",
+        "基于 Meta 官方 API 构建。"
+      ],
+      "flow": [],
+      "tags": ["Instagram", "Meta API", "自动化"],
+      "img": "https://llampukaq.com/og/productos-commently.png",
+      "web": "https://llampukaq.com/productos/commently",
+      "repo": ""
+    },
+    {
+      "id": "r2-file-api",
+      "kind": "tool",
+      "visual": "terminal",
+      "title": "R2 File API",
+      "summary": "一条 curl 命令上传任意文件并返回链接，文件 15 天后自动过期。",
+      "about": "部署在 <span class=\"text-bold\">Cloudflare Workers</span> 上、使用 <span class=\"text-bold\">R2</span> 存储的 REST API。用一条简单的 <span class=\"text-bold\">curl</span> 命令上传任意类型的文件，即可获得查看或下载链接。管理接口受令牌保护，文件会在 15 天后<span class=\"text-bold\">自动删除</span>。",
+      "status": "开源",
+      "year": "2026",
+      "role": "作者",
+      "highlights": [
+        "一条命令即可二进制或 multipart 上传。",
+        "元数据、列表和删除均受 Bearer 令牌保护。",
+        "文件 15 天后自动过期，无需手动清理。"
+      ],
+      "flow": [],
+      "tags": ["Cloudflare Workers", "R2", "JavaScript", "REST"],
+      "img": "",
+      "web": "https://github.com/jorgeortega123/api-r2-cli",
+      "repo": "https://github.com/jorgeortega123/api-r2-cli"
+    },
+    {
+      "id": "pdf-catalog",
+      "kind": "tool",
+      "visual": "terminal",
+      "title": "PDF Catalog Generator",
+      "summary": "基于 Python + FastAPI 的 Web 应用，从商品 API 生成 A4 PDF 目录。",
+      "about": "基于 <span class=\"text-bold\">Python</span> 和 <span class=\"text-bold\">FastAPI</span> 的 Web 应用，从商品 API 生成 <span class=\"text-bold\">A4 PDF 目录</span>：封面、可配置网格页（2×2、3×2、4×2）和封底，支持<span class=\"text-bold\">拖拽</span>排序和实时预览。它最初是为了自动生成 Jandrea 的商品目录。",
+      "status": "开源",
+      "year": "2026",
+      "role": "作者",
+      "highlights": [
+        "带封面、可配置网格和封底的 A4 目录。",
+        "商品数据直接来自目录 API。",
+        "拖拽排序与实时预览。"
+      ],
+      "flow": [],
+      "tags": ["Python", "FastAPI", "wkhtmltopdf", "TypeScript"],
+      "img": "",
+      "web": "https://github.com/jorgeortega123/catalog-pdf-maker",
+      "repo": "https://github.com/jorgeortega123/catalog-pdf-maker"
+    },
+    {
+      "id": "wa-catalog",
+      "kind": "tool",
+      "visual": "terminal",
+      "title": "WhatsApp Catalog Uploader",
+      "summary": "用 Python + Selenium 从 JSON 文件批量上传商品到 WhatsApp Business 目录。",
+      "about": "一个基于 <span class=\"text-bold\">Python</span> 和 <span class=\"text-bold\">Selenium</span> 的自动化工具，从结构固定的 JSON 文件批量上传商品到 <span class=\"text-bold\">WhatsApp Business 目录</span>。把数小时的手动上传变成一条命令。",
+      "status": "开源",
+      "year": "2025",
+      "role": "作者",
+      "highlights": [
+        "从 JSON 文件批量上传商品。",
+        "用 Selenium 自动操作网页界面。"
+      ],
+      "flow": [],
+      "tags": ["Python", "Selenium", "WhatsApp Business"],
+      "img": "",
+      "web": "https://github.com/jorgeortega123/whastapp-catalog-uploader",
+      "repo": "https://github.com/jorgeortega123/whastapp-catalog-uploader"
+    },
+    {
+      "id": "jet-match",
+      "kind": "early",
+      "visual": "image",
+      "title": "Jet Match",
+      "summary": "每前进一步就涂一个方块，记录日常习惯和贷款进度。",
+      "about": "以直观且激励人心的方式记录你的<span class=\"text-bold\">日常习惯</span>和<span class=\"text-bold\">银行贷款</span>。每完成一次，就<span class=\"text-bold\">涂上</span>一个方块，让进度看得见。",
+      "status": "高中项目",
+      "year": "",
+      "role": "作者",
+      "highlights": [],
+      "flow": [],
+      "tags": ["Next.js", "React", "TypeScript", "PostgreSQL"],
+      "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1686773569/Frame_2_ixg8vx.png",
+      "web": "https://jetmatch.pages.dev",
+      "repo": "https://github.com/jorgeortega123/JetMatch"
+    },
+    {
+      "id": "my-money",
+      "kind": "early",
+      "visual": "image",
+      "title": "My Money",
+      "summary": "记录固定和可变支出并随时间分析的数字钱包。",
+      "about": "一个管理用户一段时间内<span class=\"text-bold\">个人支出</span>的数字钱包。它会保存所有<span class=\"text-bold\">交易</span>记录，包括固定和可变的成本与开支，便于分析数据。",
+      "status": "高中项目",
+      "year": "",
+      "role": "作者",
+      "highlights": [],
+      "flow": [],
+      "tags": ["React", "TypeScript", "Express", "Tailwind CSS", "Telegram API", "Google API"],
+      "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1688088931/Frame_1_qdkriy.png",
+      "web": "https://mymoneyapp.pages.dev/app/myMoney",
+      "repo": "https://github.com/jorgeortega123/MyMoneyApp"
+    },
+    {
+      "id": "countdowns",
+      "kind": "early",
+      "visual": "image",
+      "title": "CountDowns",
+      "summary": "为重要日期、节假日和天文事件创建倒计时。",
+      "about": "一个可以创建<span class=\"text-bold\">倒计时</span>的网站，用来记住<span class=\"text-bold\">重要日期</span>或查看距离某件事还有几天。内置<span class=\"text-bold\">天文事件</span>、节假日和世界大事等预设倒计时。",
+      "status": "高中项目",
+      "year": "",
+      "role": "作者",
+      "highlights": [],
+      "flow": [],
+      "tags": ["React", "Back4App", "Parse", "MongoDB"],
+      "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1674605659/Frame_4_xzpybs.png",
+      "web": "https://countdown-holidays.pages.dev/",
+      "repo": "https://github.com/jorgeortega123/countdown"
+    },
+    {
+      "id": "files-manager",
+      "kind": "early",
+      "visual": "image",
+      "title": "Files Manager",
+      "summary": "疫情初期按科目整理作业的 Batch 脚本。",
+      "about": "一个用 <span class=\"text-bold\">Batch 脚本</span>（Windows）编写的小工具，把文档（.docx、.pdf）整理到以各科目命名的文件夹中。我在<span class=\"text-bold\">疫情</span>初期写了它，以便更好地应对学校的<span class=\"text-bold\">网课</span>。",
+      "status": "高中项目",
+      "year": "",
+      "role": "作者",
+      "highlights": [],
+      "flow": [],
+      "tags": ["Batch", "Python", "Windows"],
+      "img": "https://res.cloudinary.com/ddcoxtm2v/image/upload/v1670433485/Frame_2_2_jvxcat.png",
+      "web": "https://github.com/jorgeortega123/Files-manager",
+      "repo": "https://github.com/jorgeortega123/Files-manager"
+    }
+  ]
 }

@@ -3,7 +3,7 @@ import { useLocation, useParams } from "react-router";
 import ProjectDetailPage from "@/components/ProjectDetailPage";
 import NotFoundPage from "@/components/NotFoundPage";
 import { localeForPath } from "@/lib/i18n";
-import { alternatesFor, findItem } from "@/lib/portfolio";
+import { alternatesFor, findItem, itemPath, sectionItems } from "@/lib/portfolio";
 import { portfolioItemJsonLd, seoMeta } from "@/lib/seo";
 
 export const meta: MetaFunction = ({ params, location }) => {
@@ -32,17 +32,29 @@ export const meta: MetaFunction = ({ params, location }) => {
 export default function TrabajoPage() {
   const { slug = "" } = useParams();
   const { pathname } = useLocation();
-  const trabajo = findItem("trabajos", localeForPath(pathname), slug);
+  const locale = localeForPath(pathname);
+  const trabajo = findItem("trabajos", locale, slug);
   if (!trabajo) return <NotFoundPage />;
+
+  const all = sectionItems("trabajos", locale);
+  const next = all[(all.indexOf(trabajo) + 1) % all.length];
+
   return (
     <ProjectDetailPage
+      key={trabajo.id}
+      kind="client"
+      id={trabajo.id}
       title={trabajo.title}
-      subtitle={trabajo.sub}
-      description={trabajo.description}
+      summary={trabajo.sub}
+      about={trabajo.description}
       tags={trabajo.tags}
       img={trabajo.img}
+      highlights={trabajo.highlights}
       web={trabajo.link}
+      role={trabajo.role}
+      period={trabajo.period}
       update={trabajo.update}
+      next={next && next !== trabajo ? { title: next.title, href: itemPath("trabajos", locale, next.title) } : undefined}
     />
   );
 }

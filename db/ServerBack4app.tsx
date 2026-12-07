@@ -18,6 +18,9 @@ const loadParse = () =>
     return Parse;
   }));
 
+/** Igual que el backend (/contact): letras de cualquier idioma, espacios, apóstrofo, punto y guion. */
+export const NAME_PATTERN = /^[\p{L}\s'.-]+$/u;
+
 export interface DatosFormulario {
   name: string;
   message: string;
@@ -41,7 +44,7 @@ export const enviarDatosFormulario = async (
   try {
     const errors: Partial<DatosFormulario> = {};
 
-    if (!/^[A-Za-z\s]+$/.test(datos.name)) {
+    if (!NAME_PATTERN.test(datos.name.trim())) {
       errors.name = "El nombre solo puede contener letras";
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email)) {

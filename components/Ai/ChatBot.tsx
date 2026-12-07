@@ -259,9 +259,9 @@ export default function ChatBot() {
         contact: "contacto",
         "contact-form": "contacto",
         email: "contacto",
-        experience: "timeline",
-        skills: "tarjetas",
-        projects: "tarjetas",
+        experience: "trayectoria",
+        skills: "perfil",
+        projects: "proyectos",
       };
       const scrollTarget = scrollMap[intent.type];
       if (scrollTarget) {
