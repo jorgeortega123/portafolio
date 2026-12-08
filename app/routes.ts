@@ -41,6 +41,8 @@ export default [
   route("sitemap.xml", "routes/sitemap.xml.ts"),
   route("sitemap-blog.xml", "routes/sitemap-blog.xml.ts"),
   route("llms.txt", "routes/llms.txt.ts"),
+  route("llms-full.txt", "routes/llms-full.txt.ts"),
+  route("llm.txt", "routes/llm.txt.ts"),
   route("portfolio.json", "routes/portfolio.json.ts"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

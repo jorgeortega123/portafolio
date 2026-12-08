@@ -22,7 +22,7 @@ import {
 
 const GENERATOR_URL = "https://ai.jorge.it.com/imagen-generator/v2/generate";
 /** Fondo por defecto: lo generó la misma IA con el prompt "un gato enojado mirando la torre de Pisa". */
-const DEFAULT_BACKGROUND =
+export const DEFAULT_BACKGROUND =
   "https://images.llampukaq.com/v1/images?url=https://jandrea-backend.llampukaq.workers.dev/images/image/050dedab-59ba-4420-8259-694163800446&output=webp&w=1950&q=90";
 
 type Layer = { key: number; url: string };
@@ -163,14 +163,17 @@ export default function Hero() {
       </div>
 
       <Container className="flex flex-1 flex-col justify-end pb-12 pt-32 lg:pb-16">
-        <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-paper/70">
-          <span className="text-signal">{t("eyebrow")}</span>
-          <span aria-hidden className="h-px w-6 bg-paper/30" />
-          <span>{t("place")}</span>
-        </p>
-
-        <h1 className="display mt-6 max-w-[18ch] text-balance text-[clamp(2.7rem,7.2vw,7rem)]">
-          <EmTitle start={t("titleStart")} em={t("titleEm")} end={t("titleEnd")} />
+        {/* El rol y la ciudad van dentro del <h1>: es lo primero que lee Google ("programador en Quito"). */}
+        <h1>
+          <span className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-paper/70">
+            <span className="text-signal">{t("eyebrow")}</span>
+            <span aria-hidden className="h-px w-6 bg-paper/30" />
+            <span>{t("place")}</span>
+            <span className="sr-only">—</span>
+          </span>
+          <span className="display mt-6 block max-w-[18ch] text-balance text-[clamp(2.7rem,7.2vw,7rem)]">
+            <EmTitle start={t("titleStart")} em={t("titleEm")} end={t("titleEnd")} />
+          </span>
         </h1>
 
         <p className="mt-8 min-h-[3em] max-w-2xl font-mono text-sm text-paper/85 sm:min-h-[1.5em] sm:text-base">

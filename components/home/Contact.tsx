@@ -136,7 +136,7 @@ export default function Contact() {
     <section id="contacto" aria-labelledby="contacto-title" className="relative overflow-hidden bg-signal text-ink">
       <Container className="py-24 lg:py-32">
         <p className="eyebrow flex items-center gap-3 text-ink/60">
-          <span>06</span>
+          <span>07</span>
           <span aria-hidden className="h-px w-8 bg-ink/30" />
           <span>{t("label")}</span>
         </p>

@@ -14,5 +14,11 @@
 /blog/vista-previa
   X-Robots-Tag: noindex, nofollow
 
+# Archivos para LLMs: se pueden leer, pero no compiten con las páginas en Google.
+/llms-full.txt
+  X-Robots-Tag: noindex
+/llm.txt
+  X-Robots-Tag: noindex
+
 /sw.js
   Cache-Control: no-cache

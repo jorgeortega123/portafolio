@@ -40,6 +40,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
     image: article.coverImage,
     imageAlt: article.coverAlt,
     type: "article",
+    keywords: [article.keyword, ...article.keywords].filter(Boolean).join(", "),
     jsonLd: articleJsonLd(article),
     extra: [
       ...(article.publishedAt ? [{ property: "article:published_time", content: article.publishedAt }] : []),

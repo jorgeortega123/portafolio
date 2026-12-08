@@ -12,7 +12,14 @@ export const DEFAULT_LOCALE: Locale = "en-US";
 
 /** El blog y el panel solo existen en español y sin prefijo de idioma. */
 export const BLOG_LOCALE: Locale = "es-ES";
-const UNLOCALIZED = ["/blog", "/admin", "/sitemap", "/llms.txt", "/portfolio.json"];
+const UNLOCALIZED = ["/blog", "/admin", "/sitemap", "/llms.txt", "/llms-full.txt", "/llm.txt", "/portfolio.json"];
+
+/**
+ * Código de idioma para <html lang>, hreflang y JSON-LD. Las URLs siguen siendo
+ * /es-ES y /zh-CN, pero el español del sitio no es "de España": se declara "es"
+ * para que Google lo muestre en Ecuador y el resto de Latinoamérica.
+ */
+export const HTML_LANG = { "en-US": "en", "es-ES": "es", "zh-CN": "zh-CN" } as const;
 
 export const MESSAGES = { "en-US": en, "es-ES": es, "zh-CN": zh } as const;
 export type Messages = typeof es;

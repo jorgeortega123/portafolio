@@ -3,5 +3,8 @@ Allow: /
 Disallow: /blog/vista-previa
 Disallow: /admin
 
+# Resumen del sitio para LLMs: https://www.jorge.it.com/llms.txt
+# Versión completa: https://www.jorge.it.com/llms-full.txt
+
 Sitemap: https://www.jorge.it.com/sitemap.xml
 Sitemap: https://www.jorge.it.com/sitemap-blog.xml

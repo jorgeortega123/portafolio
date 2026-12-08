@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, LOCALES, localizePath } from "@/lib/i18n";
+import { DEFAULT_LOCALE, HTML_LANG, LOCALES, localizePath } from "@/lib/i18n";
 import { type LocalePaths, pathsBySection } from "@/lib/portfolio";
 import { absoluteUrl } from "@/lib/site";
 
@@ -14,7 +14,7 @@ function buildSitemap(): string {
     const available = LOCALES.filter((locale) => paths[locale]);
     const links = available.map(
       (locale) =>
-        `    <xhtml:link rel="alternate" hreflang="${locale}" href="${absoluteUrl(paths[locale]!)}"/>`,
+        `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[locale]}" href="${absoluteUrl(paths[locale]!)}"/>`,
     );
     const defaultPath = paths[DEFAULT_LOCALE];
     if (defaultPath) {

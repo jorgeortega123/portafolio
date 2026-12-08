@@ -27,9 +27,11 @@ export async function loader() {
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
   const articles = data?.articles ?? [];
   return seoMeta({
-    title: "Blog de automatización e IA | Jorge Ortega",
+    title: "Blog de programación, ERPNext e IA desde Quito | Jorge Ortega",
     description:
-      "Artículos prácticos sobre agentes de IA en WhatsApp, ERPNext y facturación electrónica del SRI, n8n e infraestructura propia, escritos desde Quito.",
+      "Artículos prácticos de un programador en Quito, Ecuador: ERPNext y facturación electrónica del SRI, agentes de IA en WhatsApp, n8n, Docker y GitHub Actions.",
+    keywords:
+      "blog programación Ecuador, ERPNext Ecuador, facturación electrónica SRI, agentes de IA, automatización n8n, desarrollo de software Quito, GitHub Actions",
     path: "/blog",
     locale: "es-ES",
     // Mientras no haya artículos, la página no se indexa.

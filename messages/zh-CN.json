@@ -1,7 +1,12 @@
 {
   "meta": {
-    "homeTitle": "Jorge Ortega | AI 与自动化开发者",
-    "homeDescription": "厄瓜多尔基多的 AI 与自动化开发者：WhatsApp AI 智能体、对接 SRI 电子发票的 ERPNext、n8n 工作流，以及基于 Docker 的自托管基础设施。"
+    "homeTitle": "Jorge Ortega | 厄瓜多尔基多程序员与软件开发者 · ERPNext 与 AI",
+    "homeDescription": "Jorge Ortega，厄瓜多尔基多的程序员与软件开发者：对接 SRI 电子发票的 ERPNext、WhatsApp AI 智能体、n8n 自动化以及 GitHub Actions CI/CD。",
+    "keywords": "厄瓜多尔程序员, 基多程序员, 基多软件开发者, 厄瓜多尔软件开发, 定制软件开发, ERPNext, ERPNext 实施, ERPNext 开发者, Frappe, SRI 电子发票, AI 智能体, WhatsApp 机器人, n8n 自动化, GitHub Actions, CI/CD, Docker, Python, TypeScript, React, Jorge Ortega",
+    "jobTitle": "软件开发者",
+    "personDescription": "厄瓜多尔基多的程序员与软件开发者，负责对接 SRI 电子发票的 ERPNext、WhatsApp AI 智能体、n8n 自动化以及基于 GitHub Actions 的 CI/CD。",
+    "serviceName": "Jorge Ortega · 厄瓜多尔基多软件开发",
+    "titleSuffix": "Jorge Ortega · 基多软件开发者"
   },
   "nav": {
     "home": "首页",
@@ -16,7 +21,7 @@
     "language": "语言"
   },
   "hero": {
-    "eyebrow": "AI 与自动化开发者",
+    "eyebrow": "程序员 · 软件开发者",
     "place": "厄瓜多尔基多 · 可远程",
     "titleStart": "我打造真实团队",
     "titleEm": "每天都在使用",
@@ -76,7 +81,7 @@
   "about": {
     "label": "简介",
     "statement": [
-      { "t": "我是 Jorge Ortega，基多的软件开发者。我设计、构建并运维让 AI " },
+      { "t": "我是 Jorge Ortega，厄瓜多尔基多的程序员与软件开发者。我设计、构建并运维让 AI " },
       { "em": "真正干活" },
       { "t": "的系统：服务客户、记录销售、开具发票。" }
     ],
@@ -85,7 +90,7 @@
       "自 2021 年起，我是 Llampukaq 的联合创始人，为中小企业定制软件，并打造 Velozchat、Commently 等自有产品。我能端到端交付：从智能体和提示词，到 Webhook、数据库、服务器和界面。"
     ],
     "facts": [
-      { "k": "职位", "v": "AI 与自动化开发者" },
+      { "k": "职位", "v": "软件开发者 · AI 与自动化" },
       { "k": "所在地", "v": "厄瓜多尔基多 · UTC−5" },
       { "k": "工作方式", "v": "远程或现场" },
       { "k": "语言", "v": "西班牙语（母语）· 英语 B1（备考 B2）" },
@@ -106,7 +111,7 @@
         "tools": ["n8n", "Webhooks", "REST API", "WhatsApp Business API", "Chatwoot"]
       },
       {
-        "title": "ERP 与电子发票",
+        "title": "ERPNext 与 SRI 电子发票",
         "text": "用于会计、销售和库存的 ERPNext，对接厄瓜多尔 SRI 电子发票与 XAdES-BES 签名。",
         "tools": ["ERPNext", "Frappe", "Frappe CRM", "SRI"]
       },
@@ -116,9 +121,9 @@
         "tools": ["Python", "TypeScript", "Hono", "Laravel", "Prisma", "Drizzle"]
       },
       {
-        "title": "基础设施",
-        "text": "使用 Docker、Dokploy 和 Traefik（SSL）的自有 Linux 服务器、DNS 以及 Cloudflare 部署。",
-        "tools": ["Linux", "Docker", "Dokploy", "Traefik", "Cloudflare", "SSH"]
+        "title": "基础设施与 CI/CD",
+        "text": "使用 Docker、Dokploy 和 Traefik（SSL）的自有 Linux 服务器，基于 GitHub Actions 的 CI/CD 流水线，以及 Cloudflare 部署。",
+        "tools": ["Linux", "Docker", "GitHub Actions", "Dokploy", "Traefik", "Cloudflare", "SSH"]
       },
       {
         "title": "产品与前端",
@@ -187,8 +192,8 @@
         "role": "联合创始人",
         "company": "Llampukaq SAS",
         "note": "",
-        "text": "为中小企业定制软件，并打造自有 SaaS 产品：Velozchat（WhatsApp 与 Instagram 客服）、Bookings（预约）和 Commently（Instagram 自动私信）。前端使用 React 和 TypeScript；官网与管理后台基于 React 19 和 Tailwind，部署在 Cloudflare Pages。",
-        "tags": ["React", "TypeScript", "Tailwind CSS", "Cloudflare"]
+        "text": "为中小企业定制软件，并打造自有 SaaS 产品：Velozchat（WhatsApp 与 Instagram 客服）、Bookings（预约）和 Commently（Instagram 自动私信）。前端使用 React 和 TypeScript；官网与管理后台基于 React 19 和 Tailwind，部署在 Cloudflare Pages。使用 GitHub Actions 搭建 CI/CD：每次变更都会运行类型检查、lint、测试和构建，Docker 镜像发布到 GitHub Container Registry 后通过 Dokploy 部署。",
+        "tags": ["React", "TypeScript", "GitHub Actions", "Docker", "Tailwind CSS", "Cloudflare"]
       },
       {
         "period": "2025.08 — 2025.11",
@@ -254,6 +259,21 @@
       { "category": "基础设施", "title": "用 Docker、Dokploy 和 Traefik 搭建自己的服务器" }
     ]
   },
+  "faq": {
+    "label": "常见问题",
+    "titleStart": "大家常",
+    "titleEm": "问我",
+    "titleEnd": "的问题。",
+    "intro": "关于我的工作方式、使用的工具和工作地点的简短回答。",
+    "items": [
+      { "q": "你是基多的程序员，还是远程工作？", "a": "两者都是。我是常驻厄瓜多尔基多（UTC−5）的程序员与软件开发者，可以在基多现场办公，也可以远程与厄瓜多尔及其他国家的团队合作。" },
+      { "q": "什么是 ERPNext，适合哪些企业？", "a": "ERPNext 是基于 Frappe 框架的开源 ERP：会计、销售、采购、库存和 CRM 集中在一个系统中，无需按用户支付许可费。它很适合想告别电子表格和零散系统的中小型企业。" },
+      { "q": "你能在厄瓜多尔实施对接 SRI 电子发票的 ERPNext 吗？", "a": "可以。我在 Holding Mendieta 实施了对接 SRI 电子发票的 ERPNext：使用 XAdES-BES 签名的 XML、提交授权，并由自建的 TypeScript 打印服务器生成 PDF 格式的 RIDE。系统每月开具约 250 张电子发票。" },
+      { "q": "你开发哪类软件？", "a": "为企业定制软件：通过 WhatsApp 接待客户的 AI 智能体，基于 n8n、Webhook 和 REST API 的自动化，Python（FastAPI）与 TypeScript（Hono）后端，React 界面，以及把 AI 连接到真实数据的 MCP 服务器。" },
+      { "q": "你用 GitHub Actions 做 CI/CD 吗？", "a": "是的。在 Llampukaq，我配置了 GitHub Actions 工作流：每次变更都会运行类型检查、lint、测试和构建，并把 Docker 镜像发布到 GitHub Container Registry，再通过 Dokploy 部署到自有服务器。" },
+      { "q": "如何联系你洽谈项目或职位？", "a": "请发邮件到 contacto@jorge.it.com，或使用本页的表单。我可以用西班牙语或英语沟通。" }
+    ]
+  },
   "contact": {
     "label": "联系",
     "titleStart": "一起",
@@ -295,7 +315,7 @@
     }
   },
   "footer": {
-    "tagline": "厄瓜多尔基多的 AI 与自动化开发者。",
+    "tagline": "厄瓜多尔基多的程序员与软件开发者：AI、自动化与 ERPNext。",
     "built": "由我本人设计和构建，使用 React Router、Cloudflare Workers 和一点 AI。",
     "source": "源代码",
     "backToTop": "回到顶部",
@@ -446,10 +466,11 @@
       "highlights": [
         "全渠道收件箱：WhatsApp、Instagram、Messenger、TikTok 和邮件。",
         "能理解文字、语音、图片和文档的 AI 机器人。",
-        "每段对话自动分配给合适的销售。"
+        "每段对话自动分配给合适的销售。",
+        "通过 GitHub Actions 构建 Docker 镜像，发布到 GitHub Container Registry，并用 Dokploy 部署。"
       ],
       "flow": [],
-      "tags": ["AI", "WhatsApp", "Instagram", "React", "TypeScript"],
+      "tags": ["AI", "WhatsApp", "Instagram", "React", "TypeScript", "Docker", "GitHub Actions"],
       "img": "https://llampukaq.com/og/productos-velozchat.png",
       "web": "https://llampukaq.com/productos/velozchat",
       "repo": ""
@@ -467,10 +488,11 @@
       "highlights": [
         "根据评论关键词自动回复私信。",
         "适用于帖子和 Reels。",
-        "基于 Meta 官方 API 构建。"
+        "基于 Meta 官方 API 构建。",
+        "使用 GitHub Actions 进行 CI（类型检查、lint、测试和构建），并将 Docker 镜像发布到 GitHub Container Registry。"
       ],
       "flow": [],
-      "tags": ["Instagram", "Meta API", "自动化"],
+      "tags": ["Instagram", "Meta API", "自动化", "TypeScript", "Docker", "GitHub Actions"],
       "img": "https://llampukaq.com/og/productos-commently.png",
       "web": "https://llampukaq.com/productos/commently",
       "repo": ""

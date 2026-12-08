@@ -40,7 +40,7 @@ function walk(dir) {
 walk(OUT);
 
 rmSync(join(OUT, "__spa-fallback.html"), { force: true });
-for (const resource of ["sitemap.xml", "sitemap-blog.xml", "llms.txt", "portfolio.json"]) {
+for (const resource of ["sitemap.xml", "sitemap-blog.xml", "llms.txt", "llms-full.txt", "llm.txt", "portfolio.json"]) {
   rmSync(join(OUT, `${resource}.data`), { force: true });
 }
 

@@ -4,20 +4,21 @@ import ProjectDetailPage from "@/components/ProjectDetailPage";
 import NotFoundPage from "@/components/NotFoundPage";
 import { localeForPath } from "@/lib/i18n";
 import { alternatesFor, findItem, itemPath, sectionItems } from "@/lib/portfolio";
-import { portfolioItemJsonLd, seoMeta } from "@/lib/seo";
+import { pageTitle, portfolioItemJsonLd, seoMeta } from "@/lib/seo";
 
 export const meta: MetaFunction = ({ params, location }) => {
   const locale = localeForPath(location.pathname);
   const trabajo = findItem("trabajos", locale, params.slug ?? "");
   if (!trabajo) return [{ title: "404 | Jorge Ortega" }, { name: "robots", content: "noindex" }];
   return seoMeta({
-    title: `${trabajo.title} | Jorge Ortega`,
+    title: pageTitle(trabajo.title, locale),
     description: trabajo.description,
     path: location.pathname,
     locale,
     alternates: alternatesFor("trabajos", locale, params.slug!),
     image: trabajo.img,
     imageAlt: trabajo.title,
+    keywords: trabajo.tags.join(", "),
     jsonLd: portfolioItemJsonLd({
       name: trabajo.title,
       description: trabajo.description,

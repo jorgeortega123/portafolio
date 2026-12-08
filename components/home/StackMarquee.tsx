@@ -7,6 +7,7 @@ const STACK = [
   "ERPNext",
   "MCP",
   "Docker",
+  "GitHub Actions",
   "Traefik",
   "Dokploy",
   "Cloudflare Workers",

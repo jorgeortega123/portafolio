@@ -1,19 +1,18 @@
-import type { MetaFunction } from "react-router";
+import type { LinksFunction, MetaFunction } from "react-router";
 import { useLoaderData } from "react-router";
-import Hero from "@/components/home/Hero";
+import Hero, { DEFAULT_BACKGROUND } from "@/components/home/Hero";
 import Impact from "@/components/home/Impact";
 import About from "@/components/home/About";
 import CaseStudy from "@/components/home/CaseStudy";
 import Experience from "@/components/home/Experience";
 import Projects from "@/components/home/Projects";
 import BlogSection from "@/components/home/BlogSection";
+import Faq from "@/components/home/Faq";
 import Contact from "@/components/home/Contact";
-import { dataPage } from "@/context/dataPage";
 import { fetchPublishedArticles } from "@/lib/blog/api.server";
 import type { ArticleCard } from "@/lib/blog/types";
 import { LOCALES, localeForPath, localizePath, MESSAGES } from "@/lib/i18n";
-import { personJsonLd, seoMeta } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site";
+import { homeJsonLd, seoMeta } from "@/lib/seo";
 
 /** Se ejecuta en el build: los últimos artículos publicados del blog. */
 export async function loader() {
@@ -32,25 +31,24 @@ export async function loader() {
   return { articles: cards };
 }
 
+/** El fondo del hero es la imagen más grande de la portada (LCP): se pide antes que el JS. */
+export const links: LinksFunction = () => [
+  { rel: "preconnect", href: "https://images.llampukaq.com" },
+  { rel: "preload", as: "image", href: DEFAULT_BACKGROUND },
+];
+
 export const meta: MetaFunction = ({ location }) => {
   const locale = localeForPath(location.pathname);
-  const { homeTitle, homeDescription } = MESSAGES[locale].meta;
+  const { homeTitle, homeDescription, keywords } = MESSAGES[locale].meta;
   return seoMeta({
     title: homeTitle,
     description: homeDescription,
     path: localizePath("/", locale),
     locale,
+    type: "profile",
+    keywords,
     alternates: Object.fromEntries(LOCALES.map((l) => [l, localizePath("/", l)])),
-    jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: dataPage.nombre,
-        url: absoluteUrl("/"),
-        inLanguage: locale,
-      },
-      { "@context": "https://schema.org", ...personJsonLd() },
-    ],
+    jsonLd: homeJsonLd(locale),
   });
 };
 
@@ -65,6 +63,7 @@ export default function Home() {
       <Experience />
       <Projects />
       <BlogSection articles={articles} />
+      <Faq />
       <Contact />
     </>
   );

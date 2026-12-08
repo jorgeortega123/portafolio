@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { clampDescription, seoMeta } from "../lib/seo";
+import { clampDescription, homeJsonLd, seoMeta } from "../lib/seo";
+import { buildLlmsFullTxt, buildLlmsTxt } from "../lib/llms";
+import { MESSAGES } from "../lib/i18n";
 import { articleJsonLd } from "../lib/blog/jsonld";
 import { alternatesFor, portfolioPaths, portfolioSummary } from "../lib/portfolio";
 import type { Article } from "../lib/blog/types";
@@ -18,8 +20,41 @@ describe("SEO", () => {
     });
     expect(find(meta, (m) => m.rel === "canonical")?.href).toBe("https://www.jorge.it.com/es-ES/trabajo/jandrea");
     const langs = meta.filter((m) => (m as Record<string, unknown>).rel === "alternate").map((m) => (m as Record<string, string>).hrefLang);
-    expect(langs).toEqual(expect.arrayContaining(["en-US", "es-ES", "zh-CN", "x-default"]));
-    expect(find(meta, (m) => m.property === "og:locale")?.content).toBe("es_ES");
+    // Las URLs son /es-ES, pero el hreflang es "es": el español del sitio es para Ecuador y Latinoamérica.
+    expect(langs).toEqual(expect.arrayContaining(["en", "es", "zh-CN", "x-default"]));
+    expect(langs).not.toContain("es-ES");
+    expect(find(meta, (m) => m.property === "og:locale")?.content).toBe("es_LA");
+    expect(find(meta, (m) => m.name === "robots")?.content).toMatch(/^index, follow/);
+  });
+
+  it("portada en español: palabras clave en título, descripción y JSON-LD", () => {
+    const { homeTitle, homeDescription } = MESSAGES["es-ES"].meta;
+    expect(homeTitle).toMatch(/Programador en Quito, Ecuador/);
+    expect(homeDescription.length).toBeLessThanOrEqual(160);
+    expect(homeDescription).toMatch(/ERPNext/);
+    const types = homeJsonLd("es-ES").map((d) => (d as Record<string, unknown>)["@type"]);
+    expect(types).toEqual(["WebSite", "ProfilePage", "ProfessionalService", "FAQPage"]);
+    const faq = homeJsonLd("es-ES")[3] as { mainEntity: unknown[] };
+    expect(faq.mainEntity).toHaveLength(MESSAGES["es-ES"].faq.items.length);
+  });
+
+  it("los tres idiomas tienen los mismos bloques de meta y FAQ", () => {
+    for (const locale of ["en-US", "zh-CN"] as const) {
+      expect(Object.keys(MESSAGES[locale].meta).sort()).toEqual(Object.keys(MESSAGES["es-ES"].meta).sort());
+      expect(MESSAGES[locale].faq.items).toHaveLength(MESSAGES["es-ES"].faq.items.length);
+    }
+  });
+
+  it("llms.txt y llms-full.txt: formato llmstxt.org, sin teléfono", () => {
+    const txt = buildLlmsTxt([]);
+    expect(txt.startsWith("# Jorge Ortega")).toBe(true);
+    expect(txt).toMatch(/\n> .+contacto@jorge\.it\.com/);
+    expect(txt).toMatch(/GitHub Actions/);
+    expect(txt).toMatch(/## Optional\n/);
+    const full = buildLlmsFullTxt([]);
+    expect(full).toMatch(/### Velozchat/);
+    expect(full).not.toMatch(/undefined|null/);
+    expect(`${txt}${full}`).not.toMatch(/\+593|whatsapp\.com|wa\.me/i);
   });
 
   it("recorta la meta description a 160 en un espacio", () => {

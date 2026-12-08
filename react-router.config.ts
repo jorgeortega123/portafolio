@@ -25,6 +25,8 @@ export default {
       "/sitemap.xml",
       "/sitemap-blog.xml",
       "/llms.txt",
+      "/llms-full.txt",
+      "/llm.txt",
       "/portfolio.json",
     ];
   },

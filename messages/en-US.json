@@ -1,7 +1,12 @@
 {
   "meta": {
-    "homeTitle": "Jorge Ortega | AI & Automation Developer",
-    "homeDescription": "AI & automation developer in Quito, Ecuador: WhatsApp AI agents, ERPNext with SRI e-invoicing, n8n workflows and self-hosted infrastructure with Docker."
+    "homeTitle": "Software Developer in Quito, Ecuador · ERPNext & AI | Jorge Ortega",
+    "homeDescription": "Jorge Ortega, programmer and software developer in Quito, Ecuador: ERPNext with SRI e-invoicing, WhatsApp AI agents, n8n automation and GitHub Actions CI/CD.",
+    "keywords": "software developer Quito, programmer Quito, programmer Ecuador, software developer Ecuador, custom software Ecuador, ERPNext developer, ERPNext Ecuador, ERPNext consultant, Frappe developer, SRI e-invoicing, WhatsApp AI agents, n8n automation, GitHub Actions, CI/CD, Docker, Python, TypeScript, React, remote developer Latin America, Jorge Ortega",
+    "jobTitle": "Software Developer",
+    "personDescription": "Programmer and software developer in Quito, Ecuador. Builds ERPNext with SRI e-invoicing, WhatsApp AI agents, n8n automations and CI/CD with GitHub Actions.",
+    "serviceName": "Jorge Ortega · Software development in Quito, Ecuador",
+    "titleSuffix": "Jorge Ortega, software developer in Quito"
   },
   "nav": {
     "home": "Home",
@@ -16,7 +21,7 @@
     "language": "Language"
   },
   "hero": {
-    "eyebrow": "AI & automation developer",
+    "eyebrow": "Programmer & software developer",
     "place": "Quito, Ecuador · remote",
     "titleStart": "I build AI agents and automations that real teams ",
     "titleEm": "run on every day",
@@ -76,7 +81,7 @@
   "about": {
     "label": "Profile",
     "statement": [
-      { "t": "I'm Jorge Ortega, a software developer in Quito. I design, build and run systems where AI " },
+      { "t": "I'm Jorge Ortega, a programmer and software developer in Quito, Ecuador. I design, build and run systems where AI " },
       { "em": "does real work" },
       { "t": ": serving customers, logging sales and issuing invoices." }
     ],
@@ -85,7 +90,7 @@
       "Since 2021 I've been co-founder of Llampukaq, where we build custom software for SMBs and our own products such as Velozchat and Commently. I work end to end: from the agent and the prompt to the webhook, the database, the server and the UI."
     ],
     "facts": [
-      { "k": "Role", "v": "AI & automation developer" },
+      { "k": "Role", "v": "Software developer · AI & automation" },
       { "k": "Based in", "v": "Quito, Ecuador · UTC−5" },
       { "k": "Work", "v": "Remote or on-site" },
       { "k": "Languages", "v": "Spanish (native) · English B1, studying for B2" },
@@ -106,7 +111,7 @@
         "tools": ["n8n", "Webhooks", "REST APIs", "WhatsApp Business API", "Chatwoot"]
       },
       {
-        "title": "ERP & e-invoicing",
+        "title": "ERPNext & SRI e-invoicing",
         "text": "ERPNext for accounting, sales and inventory, integrated with Ecuador's SRI e-invoicing and XAdES-BES signatures.",
         "tools": ["ERPNext", "Frappe", "Frappe CRM", "SRI"]
       },
@@ -116,9 +121,9 @@
         "tools": ["Python", "TypeScript", "Hono", "Laravel", "Prisma", "Drizzle"]
       },
       {
-        "title": "Infrastructure",
-        "text": "Self-hosted Linux servers with Docker, Dokploy and Traefik (SSL), DNS and deployments on Cloudflare.",
-        "tools": ["Linux", "Docker", "Dokploy", "Traefik", "Cloudflare", "SSH"]
+        "title": "Infrastructure & CI/CD",
+        "text": "Self-hosted Linux servers with Docker, Dokploy and Traefik (SSL), CI/CD pipelines with GitHub Actions and deployments on Cloudflare.",
+        "tools": ["Linux", "Docker", "GitHub Actions", "Dokploy", "Traefik", "Cloudflare", "SSH"]
       },
       {
         "title": "Product & frontend",
@@ -187,8 +192,8 @@
         "role": "Co-founder",
         "company": "Llampukaq SAS",
         "note": "",
-        "text": "Custom software for SMBs and our own SaaS products: Velozchat (WhatsApp and Instagram support), Bookings (appointment scheduling) and Commently (automatic Instagram DMs). Frontend in React and TypeScript; website and admin panel in React 19 and Tailwind on Cloudflare Pages.",
-        "tags": ["React", "TypeScript", "Tailwind CSS", "Cloudflare"]
+        "text": "Custom software for SMBs and our own SaaS products: Velozchat (WhatsApp and Instagram support), Bookings (appointment scheduling) and Commently (automatic Instagram DMs). Frontend in React and TypeScript; website and admin panel in React 19 and Tailwind on Cloudflare Pages. CI/CD with GitHub Actions: typecheck, lint, tests and build on every change, with Docker images published to GitHub Container Registry and deployed with Dokploy.",
+        "tags": ["React", "TypeScript", "GitHub Actions", "Docker", "Tailwind CSS", "Cloudflare"]
       },
       {
         "period": "Aug 2025 — Nov 2025",
@@ -254,6 +259,21 @@
       { "category": "Infrastructure", "title": "Your own server with Docker, Dokploy and Traefik" }
     ]
   },
+  "faq": {
+    "label": "FAQ",
+    "titleStart": "What people usually ",
+    "titleEm": "ask me",
+    "titleEnd": ".",
+    "intro": "Short answers about how I work, which tools I use and where I work from.",
+    "items": [
+      { "q": "Are you a programmer in Quito, or do you work remotely?", "a": "Both. I'm a programmer and software developer based in Quito, Ecuador (UTC−5). I work on-site in Quito or remotely with teams in Ecuador and abroad." },
+      { "q": "What is ERPNext and who is it for?", "a": "ERPNext is an open-source ERP built on the Frappe framework: accounting, sales, purchasing, inventory and CRM in one system, with no per-user license fees. It's a good fit for small and mid-sized companies that want to leave spreadsheets and disconnected tools behind." },
+      { "q": "Do you implement ERPNext with SRI e-invoicing in Ecuador?", "a": "Yes. At Holding Mendieta I implemented ERPNext integrated with SRI electronic invoicing: XML signed with XAdES-BES, authorization, and the RIDE PDF generated by a custom TypeScript print server. It reached about 250 e-invoices a month." },
+      { "q": "What kind of software do you build?", "a": "Custom software for businesses: AI agents that serve customers on WhatsApp, automations with n8n, webhooks and REST APIs, backends in Python (FastAPI) and TypeScript (Hono), React interfaces and MCP servers that connect AI to real data." },
+      { "q": "Do you use GitHub Actions for CI/CD?", "a": "Yes. At Llampukaq I set up GitHub Actions workflows that check every change (typecheck, lint, tests and build) and publish Docker images to GitHub Container Registry, which are then deployed to our own servers with Dokploy." },
+      { "q": "How can I reach you about a project or a role?", "a": "Email me at contacto@jorge.it.com or use the form on this page. I reply in Spanish or English." }
+    ]
+  },
   "contact": {
     "label": "Contact",
     "titleStart": "Shall we build ",
@@ -295,7 +315,7 @@
     }
   },
   "footer": {
-    "tagline": "AI & automation developer in Quito, Ecuador.",
+    "tagline": "Programmer and software developer in Quito, Ecuador: AI, automation and ERPNext.",
     "built": "Designed and built by me with React Router, Cloudflare Workers and a bit of AI.",
     "source": "Source code",
     "backToTop": "Back to top",
@@ -446,10 +466,11 @@
       "highlights": [
         "Omnichannel inbox: WhatsApp, Instagram, Messenger, TikTok and email.",
         "AI bot that understands text, audio, images and documents.",
-        "Automatic routing of every chat to the right salesperson."
+        "Automatic routing of every chat to the right salesperson.",
+        "Docker image built with GitHub Actions, published to GitHub Container Registry and deployed with Dokploy."
       ],
       "flow": [],
-      "tags": ["AI", "WhatsApp", "Instagram", "React", "TypeScript"],
+      "tags": ["AI", "WhatsApp", "Instagram", "React", "TypeScript", "Docker", "GitHub Actions"],
       "img": "https://llampukaq.com/og/productos-velozchat.png",
       "web": "https://llampukaq.com/productos/velozchat",
       "repo": ""
@@ -467,10 +488,11 @@
       "highlights": [
         "Automatic DM replies based on the comment's keyword.",
         "Works on posts and reels.",
-        "Built on Meta's official API."
+        "Built on Meta's official API.",
+        "CI with GitHub Actions (typecheck, lint, tests and build) and Docker image publishing to GitHub Container Registry."
       ],
       "flow": [],
-      "tags": ["Instagram", "Meta API", "Automation"],
+      "tags": ["Instagram", "Meta API", "Automation", "TypeScript", "Docker", "GitHub Actions"],
       "img": "https://llampukaq.com/og/productos-commently.png",
       "web": "https://llampukaq.com/productos/commently",
       "repo": ""
