@@ -137,7 +137,6 @@ export default function Contact() {
       <Container className="py-24 lg:py-32">
         <p className="eyebrow flex items-center gap-3 text-ink/60">
           <span>07</span>
-          <span aria-hidden className="h-px w-8 bg-ink/30" />
           <span>{t("label")}</span>
         </p>
         <h2 id="contacto-title" className="display mt-8 text-[clamp(3rem,9vw,8.6rem)]">

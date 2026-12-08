@@ -25,7 +25,6 @@ export function SectionLabel({
   return (
     <p className={`eyebrow flex items-center gap-3 ${color} ${className}`}>
       {index && <span className="text-signal">{index}</span>}
-      {index && <span aria-hidden className={`h-px w-8 ${tone === "dark" ? "bg-paper/25" : "bg-ink/25"}`} />}
       <span>{children}</span>
     </p>
   );

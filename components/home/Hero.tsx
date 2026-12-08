@@ -167,7 +167,6 @@ export default function Hero() {
         <h1>
           <span className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-paper/70">
             <span className="text-signal">{t("eyebrow")}</span>
-            <span aria-hidden className="h-px w-6 bg-paper/30" />
             <span>{t("place")}</span>
             <span className="sr-only">—</span>
           </span>
