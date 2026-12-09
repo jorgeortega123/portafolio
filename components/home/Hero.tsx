@@ -113,6 +113,7 @@ export default function Hero() {
   generateRef.current = generateBackground;
   useEffect(() => {
     setGenerateBackground((text: string) => generateRef.current(text));
+    return () => setGenerateBackground(null);
   }, [setGenerateBackground]);
 
   const run = (text: string) => {

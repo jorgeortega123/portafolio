@@ -127,6 +127,8 @@ export default function ChatBot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  // sendMessage es un useCallback: llama a la versión actual de executeActions, no a la de cuando se creó.
+  const executeActionsRef = useRef<(text: string) => void>(() => {});
   const dragRef = useRef<{ startX: number; startY: number; startPosX: number; startPosY: number } | null>(null);
   const chatRef = useRef<HTMLDivElement>(null);
   const velocityRef = useRef({ vx: 0, vy: 0 });
@@ -326,7 +328,7 @@ export default function ChatBot() {
 
         setStreamingContent("");
         saveMessage(assistantMessage);
-        executeActions(fullText);
+        executeActionsRef.current(fullText);
       } catch (err) {
         if ((err as Error).name === "AbortError") return;
         setStreamingContent("");
@@ -471,6 +473,7 @@ export default function ChatBot() {
       scrollToContact();
     }
   };
+  executeActionsRef.current = executeActions;
 
   if (!isOpen) {
     return (

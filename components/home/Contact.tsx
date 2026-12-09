@@ -130,6 +130,7 @@ export default function Contact() {
     setScrollToContact(() => {
       document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
     });
+    return () => setScrollToContact(null);
   }, [setScrollToContact]);
 
   return (
