@@ -119,7 +119,7 @@ export default function Projects() {
       <Container className="py-24 lg:py-32">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <SectionLabel index="04">{t("label")}</SectionLabel>
+            <SectionLabel>{t("label")}</SectionLabel>
             <h2 id="proyectos-title" className="display mt-8 max-w-[16ch] text-[clamp(2.6rem,5.6vw,5.2rem)]">
               <EmTitle start={t("titleStart")} em={t("titleEm")} end={t("titleEnd")} />
             </h2>

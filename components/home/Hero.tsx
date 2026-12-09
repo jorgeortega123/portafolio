@@ -156,10 +156,6 @@ export default function Hero() {
         <a href={`mailto:${dataPage.email}`} aria-label={dataPage.email} className="hover:text-paper">
           <MailIcon size={18} />
         </a>
-        <span aria-hidden className="h-16 w-px bg-paper/25" />
-        <span aria-hidden className="font-mono text-[0.6rem] tracking-[0.25em] text-paper/40 [writing-mode:vertical-rl]">
-          0°13′S · 78°31′W
-        </span>
       </div>
 
       <Container className="flex flex-1 flex-col justify-end pb-12 pt-32 lg:pb-16">

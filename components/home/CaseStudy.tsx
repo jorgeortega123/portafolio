@@ -24,7 +24,7 @@ export default function CaseStudy() {
 
       <Container className="relative py-24 lg:py-32">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="02" tone="dark">
+          <SectionLabel tone="dark">
             {t("label")}
           </SectionLabel>
           <p className="eyebrow text-paper/50">

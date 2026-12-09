@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "use-intl";
 import Link from "@/components/compat/Link";
 import { dataPage } from "@/context/dataPage";
 import { LOCALES, splitLocale, switchLocalePath, type Locale } from "@/lib/i18n";
-import { CloseIcon, Container, MenuIcon, useQuitoTime } from "./ui";
+import { CloseIcon, Container, MenuIcon } from "./ui";
 
 const LOCALE_LABEL: Record<Locale, string> = { "en-US": "EN", "es-ES": "ES", "zh-CN": "中文" };
 
@@ -15,7 +15,11 @@ export function LocaleSwitch({ className = "" }: { className?: string }) {
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
   return (
-    <div role="group" aria-label={t("language")} className={`flex items-center gap-0.5 font-mono text-[0.7rem] ${className}`}>
+    <div
+      role="group"
+      aria-label={t("language")}
+      className={`flex items-center gap-0.5 rounded-full border border-paper/20 bg-ink/40 p-1 font-mono text-xs font-medium backdrop-blur-md ${className}`}
+    >
       {LOCALES.map((l) => (
         <button
           key={l}
@@ -23,8 +27,8 @@ export function LocaleSwitch({ className = "" }: { className?: string }) {
           lang={l}
           aria-pressed={l === locale}
           onClick={() => navigate(`${switchLocalePath(pathname, l)}${hash}`, { preventScrollReset: true })}
-          className={`rounded-full px-2 py-1 transition-colors ${
-            l === locale ? "bg-paper/10 text-paper" : "text-paper/45 hover:text-paper"
+          className={`rounded-full px-3 py-1.5 transition-colors ${
+            l === locale ? "bg-signal text-ink" : "text-paper/70 hover:bg-paper/10 hover:text-paper"
           }`}
         >
           {LOCALE_LABEL[l]}
@@ -40,7 +44,6 @@ export default function SiteNav() {
   const isHome = splitLocale(pathname).path === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const time = useQuitoTime();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -81,17 +84,16 @@ export default function SiteNav() {
         }`}
       >
         <Container className="flex h-16 items-center justify-between gap-6">
-          <Link href="/" className="group flex items-center gap-2.5" aria-label={dataPage.nombre}>
-            <span aria-hidden className="h-2.5 w-2.5 bg-signal transition-transform duration-500 group-hover:rotate-45" />
+          <Link href="/" className="flex items-center" aria-label={dataPage.nombre}>
             <span className="text-[0.95rem] font-semibold tracking-tight">{dataPage.nombre}</span>
           </Link>
 
           <nav aria-label="Principal" className="hidden md:block">
-            <ul className="flex items-center gap-8 text-sm">
+            <ul className="flex items-center gap-6 text-sm">
               {links.map((l, i) => (
-                <li key={l.id}>
-                  <Link href={hrefFor(l)} className="group flex items-baseline gap-1.5 text-paper/75 transition-colors hover:text-paper">
-                    <span className="font-mono text-[0.62rem] text-paper/35 group-hover:text-signal">0{i + 1}</span>
+                <li key={l.id} className="flex items-center gap-6">
+                  {i > 0 && <span aria-hidden className="h-4 w-px bg-paper/70" />}
+                  <Link href={hrefFor(l)} className="text-paper/75 transition-colors hover:text-paper">
                     <span className="link-underline">{l.label}</span>
                   </Link>
                 </li>
@@ -100,14 +102,6 @@ export default function SiteNav() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <p className="hidden items-center gap-2 font-mono text-[0.68rem] text-paper/60 xl:flex">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              {t("available")}
-              {time && <span className="text-paper/35">· UIO {time}</span>}
-            </p>
             <LocaleSwitch className="hidden sm:flex" />
             <button
               type="button"

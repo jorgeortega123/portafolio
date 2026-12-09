@@ -34,7 +34,7 @@ export default function Faq() {
       <Container className="grid gap-14 py-24 lg:grid-cols-12 lg:py-32">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <SectionLabel index="06">{t("label")}</SectionLabel>
+            <SectionLabel>{t("label")}</SectionLabel>
             <h2 id="preguntas-title" className="display mt-8 text-[clamp(2.6rem,5vw,4.6rem)]">
               <EmTitle start={t("titleStart")} em={t("titleEm")} end={t("titleEnd")} />
             </h2>

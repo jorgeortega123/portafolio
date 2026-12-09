@@ -16,7 +16,7 @@ export default function About() {
   return (
     <section id="perfil" aria-labelledby="perfil-title" className="border-t border-ink/10 bg-paper">
       <Container className="py-24 lg:py-32">
-        <SectionLabel index="01">{t("label")}</SectionLabel>
+        <SectionLabel>{t("label")}</SectionLabel>
 
         <div className="mt-10 grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-8">

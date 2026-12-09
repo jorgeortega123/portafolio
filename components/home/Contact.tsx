@@ -167,8 +167,8 @@ export default function Contact() {
 
             <dl className="mt-12 grid max-w-md grid-cols-2 gap-6 border-t border-ink/20 pt-6">
               <div>
-                <dt className="eyebrow text-ink/55">{t("location")}</dt>
-                <dd className="mt-1.5 font-mono text-sm">0°13′S 78°31′W</dd>
+                <dt className="eyebrow text-ink/55">{t("locationLabel")}</dt>
+                <dd className="mt-1.5 font-mono text-sm">{t("location")}</dd>
               </div>
               <div>
                 <dt className="eyebrow text-ink/55">{t("localTime")}</dt>

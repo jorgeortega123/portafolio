@@ -9,14 +9,12 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>;
 }
 
-/** "01 — Perfil": número de sección + etiqueta en mono. */
+/** Etiqueta de sección en mono ("Perfil"). */
 export function SectionLabel({
-  index,
   children,
   tone = "light",
   className = "",
 }: {
-  index?: string;
   children: ReactNode;
   tone?: "light" | "dark";
   className?: string;
@@ -24,7 +22,6 @@ export function SectionLabel({
   const color = tone === "dark" ? "text-paper/55" : "text-ink/55";
   return (
     <p className={`eyebrow flex items-center gap-3 ${color} ${className}`}>
-      {index && <span className="text-signal">{index}</span>}
       <span>{children}</span>
     </p>
   );

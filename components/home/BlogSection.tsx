@@ -17,7 +17,7 @@ export default function BlogSection({ articles }: { articles: ArticleCard[] }) {
     <section id="blog" aria-labelledby="blog-title" className="bg-ink text-paper">
       <Container className="grid gap-14 py-24 lg:grid-cols-12 lg:py-32">
         <div className="lg:col-span-4">
-          <SectionLabel index="05" tone="dark">
+          <SectionLabel tone="dark">
             {t("label")}
           </SectionLabel>
           <h2 id="blog-title" className="display mt-8 text-[clamp(2.6rem,5vw,4.6rem)]">
