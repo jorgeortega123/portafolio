@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useReducedMotion } from "framer-motion";
 import type { Proyecto } from "@/lib/portfolio";
 import { optimized } from "./content";
 
@@ -239,7 +240,13 @@ function Monogram({ title }: { title: string }) {
   return <p className="display text-center text-[7rem] text-paper/10">{letters}</p>;
 }
 
-/** Arquitectura en vertical: nodos unidos por una línea con un pulso que la recorre. */
+/** Tiempo que tarda el pulso en ir de un paso al siguiente. */
+const FLOW_STEP_MS = 1100;
+
+/**
+ * Arquitectura en vertical: al entrar en pantalla, un pulso baja despacio por
+ * la línea y el número de cada paso se enciende (y queda encendido) cuando el pulso llega.
+ */
 export function FlowDiagram({
   steps,
   tone = "dark",
@@ -248,31 +255,125 @@ export function FlowDiagram({
   tone?: "dark" | "light";
 }) {
   const dark = tone === "dark";
+  const reduced = useReducedMotion();
+  const listRef = useRef<HTMLOListElement>(null);
+  const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  /** Centro vertical de cada círculo, medido desde el inicio de la lista. */
+  const [centers, setCenters] = useState<number[]>([]);
+  const [started, setStarted] = useState(false);
+  /** Pasos encendidos (0 = ninguno). */
+  const [lit, setLit] = useState(0);
+
+  // Medir los círculos (y volver a medir si cambia el ancho y el texto salta de línea).
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const measure = () => {
+      const top = list.getBoundingClientRect().top;
+      setCenters(
+        nodeRefs.current.slice(0, steps.length).map((node) => {
+          const r = node?.getBoundingClientRect();
+          return r ? r.top - top + r.height / 2 : 0;
+        }),
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, [steps.length]);
+
+  // Empieza cuando el diagrama entra en pantalla.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || started) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setStarted(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setStarted(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(list);
+    return () => io.disconnect();
+  }, [started]);
+
+  // Enciende un paso cada FLOW_STEP_MS, justo cuando llega el pulso.
+  useEffect(() => {
+    if (!started) return;
+    if (reduced) {
+      setLit(steps.length);
+      return;
+    }
+    let count = 1;
+    setLit(count);
+    const id = window.setInterval(() => {
+      count += 1;
+      setLit(count);
+      if (count >= steps.length) window.clearInterval(id);
+    }, FLOW_STEP_MS);
+    return () => window.clearInterval(id);
+  }, [started, reduced, steps.length]);
+
+  const last = steps.length - 1;
+  const ready = centers.length === steps.length && last >= 0;
+  /** El pulso va hacia el siguiente paso por encender; al final se queda en el último. */
+  const target = Math.min(lit, last);
+  const dotY = ready ? centers[target]! : 0;
+  const lineTop = ready ? centers[0]! : 0;
+  const moving = started && !reduced && lit < steps.length;
+  const transition = reduced ? "none" : `transform ${FLOW_STEP_MS}ms linear, opacity 600ms ease`;
+
   return (
-    <ol className="relative">
-      <div aria-hidden className={`absolute bottom-6 left-[1.1rem] top-6 w-px ${dark ? "bg-paper/15" : "bg-ink/15"}`}>
-        <span className="absolute -left-[2.5px] h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_14px_3px_rgba(255,90,31,.55)] animate-flow-dot" />
-        <span className="absolute -left-[2.5px] h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_14px_3px_rgba(255,90,31,.55)] animate-flow-dot [animation-delay:1.6s]" />
-      </div>
-      {steps.map((s, i) => (
-        <li key={s.n + i} className="relative flex gap-5 py-2">
+    <ol ref={listRef} className="relative">
+      <div aria-hidden className={`absolute bottom-6 left-[1.1rem] top-6 w-px ${dark ? "bg-paper/15" : "bg-ink/15"}`} />
+      {ready && (
+        <div aria-hidden className="pointer-events-none absolute left-[1.1rem] top-0 w-px">
+          {/* Tramo ya recorrido: la línea se aclara detrás del pulso. */}
           <span
-            className={`relative z-10 mt-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-mono text-[0.65rem] ${
-              dark ? "border-paper/20 bg-ink text-paper/60" : "border-ink/20 bg-paper text-ink/60"
-            }`}
-          >
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <div
-            className={`flex-1 rounded-xl border px-5 py-3.5 ${
-              dark ? "border-paper/10 bg-ink-800/80" : "border-ink/10 bg-paper-50"
-            }`}
-          >
-            <p className="font-medium tracking-tight">{s.n}</p>
-            {s.d && <p className={`mt-0.5 text-sm ${dark ? "text-paper/55" : "text-ink/60"}`}>{s.d}</p>}
-          </div>
-        </li>
-      ))}
+            className={`absolute left-0 top-0 h-px w-px origin-top ${dark ? "bg-paper/45" : "bg-ink/40"}`}
+            style={{
+              transform: `translateY(${lineTop}px) scaleY(${started ? Math.max(dotY - lineTop, 0) : 0})`,
+              transition: reduced ? "none" : `transform ${FLOW_STEP_MS}ms linear`,
+            }}
+          />
+          <span
+            className="absolute -left-[2.5px] -top-[3px] h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_14px_3px_rgba(255,90,31,.55)]"
+            style={{ transform: `translateY(${dotY}px)`, opacity: moving ? 1 : 0, transition }}
+          />
+        </div>
+      )}
+      {steps.map((s, i) => {
+        const on = i < lit; // encendido: solo el número se pone naranja
+        return (
+          <li key={s.n + i} className="relative flex gap-5 py-2">
+            <span
+              ref={(el) => {
+                nodeRefs.current[i] = el;
+              }}
+              className={`relative z-10 mt-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-mono text-[0.65rem] transition-colors duration-500 ${
+                dark ? "border-paper/20 bg-ink" : "border-ink/20 bg-paper"
+              } ${on ? "text-signal" : dark ? "text-paper/60" : "text-ink/60"}`}
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div
+              className={`flex-1 rounded-xl border px-5 py-3.5 ${
+                dark ? "border-paper/10 bg-ink-800/80" : "border-ink/10 bg-paper-50"
+              }`}
+            >
+              <p className="font-medium tracking-tight">{s.n}</p>
+              {s.d && <p className={`mt-0.5 text-sm ${dark ? "text-paper/55" : "text-ink/60"}`}>{s.d}</p>}
+            </div>
+          </li>
+        );
+      })}
     </ol>
   );
 }
