@@ -131,7 +131,7 @@ export default function Hero() {
   const caption = pending ?? activePrompt ?? t("bg.defaultPrompt");
 
   return (
-    <section id="inicio" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
+    <section id="inicio" className="relative isolate overflow-hidden bg-ink text-paper">
       {/* Fondo generado por IA (con fundido entre imágenes) */}
       <div aria-hidden className="absolute inset-0 -z-10">
         {layers.map((layer, i) => (
@@ -147,7 +147,7 @@ export default function Hero() {
       </div>
 
       {/* Redes en vertical */}
-      <div className="absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-5 text-paper/60 2xl:flex">
+      <div className="absolute left-5 top-[50svh] hidden -translate-y-1/2 flex-col items-center gap-5 text-paper/60 2xl:flex">
         <a href={dataPage.social.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-paper">
           <GithubIcon size={17} />
         </a>
@@ -159,42 +159,45 @@ export default function Hero() {
         </a>
       </div>
 
-      <Container className="flex flex-1 flex-col justify-end pb-12 pt-32 lg:pb-16">
-        {/* El rol y la ciudad van dentro del <h1>: es lo primero que lee Google ("programador en Quito"). */}
-        <h1>
-          <span className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-paper/70">
-            <span className="text-signal">{t("eyebrow")}</span>
-            <span>{t("place")}</span>
-            <span className="sr-only">—</span>
-          </span>
-          <span className="display mt-6 block max-w-[18ch] text-balance text-[clamp(2.7rem,7.2vw,7rem)]">
-            <EmTitle start={t("titleStart")} em={t("titleEm")} end={t("titleEnd")} />
-          </span>
-        </h1>
+      {/* Portada: ocupa la pantalla completa; la consola del fondo queda debajo, al hacer scroll. */}
+      <div className="flex min-h-[100svh] flex-col">
+        <Container className="flex flex-1 flex-col justify-center pb-10 pt-28 lg:pb-12">
+          {/* El rol y la ciudad van dentro del <h1>: es lo primero que lee Google ("programador en Quito"). */}
+          <h1>
+            <span className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-paper/70">
+              <span className="text-signal">{t("eyebrow")}</span>
+              <span>{t("place")}</span>
+              <span className="sr-only">—</span>
+            </span>
+            <span className="display mt-6 block max-w-[18ch] text-balance text-[length:clamp(2.7rem,min(7.2vw,11svh),7rem)]">
+              <EmTitle start={t("titleStart")} em={t("titleEm")} end={t("titleEnd")} />
+            </span>
+          </h1>
 
-        <p className="mt-8 min-h-[3em] max-w-2xl font-mono text-sm text-paper/85 sm:min-h-[1.5em] sm:text-base">
-          <span className="text-paper/45">{t("typedLabel")} — </span>
-          <Typewriter words={services} />
-        </p>
+          <p className="mt-8 min-h-[3em] max-w-2xl font-mono text-sm text-paper/85 sm:min-h-[1.5em] sm:text-base">
+            <span className="text-paper/45">{t("typedLabel")} — </span>
+            <Typewriter words={services} />
+          </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href="#caso"
-            className="group inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper"
-          >
-            {t("ctaCase")}
-            <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" />
-          </a>
-          <button
-            type="button"
-            onClick={() => copy(dataPage.email)}
-            className="inline-flex items-center gap-2.5 rounded-full border border-paper/25 bg-ink/20 px-5 py-3.5 text-sm backdrop-blur-sm transition-colors hover:border-paper/60"
-          >
-            {copied ? <CheckIcon size={16} className="text-emerald-300" /> : <CopyIcon size={16} />}
-            <span>{copied ? t("copied") : dataPage.email}</span>
-          </button>
-        </div>
-      </Container>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a
+              href="#caso"
+              className="group inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper"
+            >
+              {t("ctaCase")}
+              <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" />
+            </a>
+            <button
+              type="button"
+              onClick={() => copy(dataPage.email)}
+              className="inline-flex items-center gap-2.5 rounded-full border border-paper/25 bg-ink/20 px-5 py-3.5 text-sm backdrop-blur-sm transition-colors hover:border-paper/60"
+            >
+              {copied ? <CheckIcon size={16} className="text-emerald-300" /> : <CopyIcon size={16} />}
+              <span>{copied ? t("copied") : dataPage.email}</span>
+            </button>
+          </div>
+        </Container>
+      </div>
 
       {/* Consola del fondo generativo */}
       <div className="relative border-t border-paper/15 bg-ink/45 backdrop-blur-md">
