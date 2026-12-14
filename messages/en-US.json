@@ -215,9 +215,9 @@
         "period": "Mar 2024 — Jul 2024",
         "role": "E-commerce Developer",
         "company": "Licorería Spondylus",
-        "note": "",
-        "text": "Online store with frontend and backend for order management, deliveries through the PedidosYa API and payments with PayPhone and PayPal.",
-        "tags": ["Next.js", "TypeScript", "MongoDB"]
+        "note": "the business has since closed",
+        "text": "Online store with frontend and backend for order management. I integrated the PayPhone and PayPal payment gateways for online checkout, and home delivery through the PedidosYa API.",
+        "tags": ["Next.js", "TypeScript", "MongoDB", "PayPhone", "PayPal", "PedidosYa API"]
       }
     ],
     "eduLabel": "Education",

@@ -215,9 +215,9 @@
         "period": "Mar 2024 — Jul 2024",
         "role": "Desarrollador de e-commerce",
         "company": "Licorería Spondylus",
-        "note": "",
-        "text": "Tienda en línea con frontend y backend para la gestión de pedidos, envíos con la API de PedidosYa y pagos con PayPhone y PayPal.",
-        "tags": ["Next.js", "TypeScript", "MongoDB"]
+        "note": "el negocio ya cerró",
+        "text": "Tienda en línea con frontend y backend para la gestión de pedidos. Integré las pasarelas de pago PayPhone y PayPal para cobrar en línea, y los envíos a domicilio con la API de PedidosYa.",
+        "tags": ["Next.js", "TypeScript", "MongoDB", "PayPhone", "PayPal", "PedidosYa API"]
       }
     ],
     "eduLabel": "Formación",

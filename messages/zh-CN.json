@@ -215,9 +215,9 @@
         "period": "2024.03 — 2024.07",
         "role": "电商开发者",
         "company": "Licorería Spondylus",
-        "note": "",
-        "text": "前后端完整的在线商店，负责订单管理，通过 PedidosYa API 配送，并支持 PayPhone 和 PayPal 支付。",
-        "tags": ["Next.js", "TypeScript", "MongoDB"]
+        "note": "该商店现已停业",
+        "text": "前后端完整的在线商店，负责订单管理。集成了 PayPhone 和 PayPal 支付网关实现在线收款，并通过 PedidosYa API 实现送货上门。",
+        "tags": ["Next.js", "TypeScript", "MongoDB", "PayPhone", "PayPal", "PedidosYa API"]
       }
     ],
     "eduLabel": "教育",
